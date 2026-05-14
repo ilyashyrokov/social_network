@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:social_network/core/theme/app_theme.dart';
 
 class SocialNetwork extends StatelessWidget {
   const SocialNetwork({super.key});
@@ -7,9 +8,9 @@ class SocialNetwork extends StatelessWidget {
   Widget build(BuildContext context) {
     return MaterialApp(
       title: 'Flutter Demo',
-      theme: ThemeData(
-        colorScheme: .fromSeed(seedColor: Colors.deepPurple),
-      ),
+      theme: AppTheme.light,
+      darkTheme: AppTheme.dark,
+      themeMode: ThemeMode.dark,
       home: const MyHomePage(title: 'Flutter Demo Home Page'),
     );
   }
