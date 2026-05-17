@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:social_network/core/theme/app_theme.dart';
-import 'package:social_network/core/ui/buttons/elevated_buttons/app_button.dart';
+import 'package:social_network/core/ui/buttons/elevated_buttons/large_button.dart';
+import 'package:social_network/core/ui/buttons/elevated_buttons/medium_button.dart';
+import 'package:social_network/core/ui/buttons/elevated_buttons/small_button.dart';
 
 class SocialNetwork extends StatelessWidget {
   const SocialNetwork({super.key});
@@ -11,7 +13,7 @@ class SocialNetwork extends StatelessWidget {
       title: 'Flutter Demo',
       theme: AppTheme.light,
       darkTheme: AppTheme.dark,
-      themeMode: ThemeMode.light,
+      themeMode: ThemeMode.dark,
       home: const MyHomePage(title: 'Flutter Demo Home Page'),
     );
   }
@@ -76,9 +78,19 @@ class _MyHomePageState extends State<MyHomePage> {
               '$_counter',
               style: Theme.of(context).textTheme.headlineMedium,
             ),
-            AppButton.large(label: 'ssdыы', onPressed: () {}),
-            AppButton.medium(label: 'ssdыы', onPressed: () {}),
-            AppButton.small(label: 'ssdыы', onPressed: () {}),
+            MediumButton(
+              label: 'dd',
+              onPressed: () {},
+              isLoading: false,
+              isDelete: false,
+            ),
+            LargeButton(label: 'dd', onPressed: () {}, isLoading: false),
+            SmallButton(
+              label: 'dd',
+              onPressed: () {},
+              isLoading: false,
+              isDisabled: true,
+            ),
           ],
         ),
       ),
