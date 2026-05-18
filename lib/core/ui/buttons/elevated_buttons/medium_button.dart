@@ -47,7 +47,7 @@ class MediumButton extends StatelessWidget {
       iconSize: 24,
       textStyle: AppTextStyles.body2,
 
-      iconPath: 'icons/darkLoadingIcon.svg',
+      iconPath: 'assets/icons/darkLoadingIcon.svg',
     );
   }
 }

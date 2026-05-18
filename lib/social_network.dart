@@ -3,6 +3,8 @@ import 'package:social_network/core/theme/app_theme.dart';
 import 'package:social_network/core/ui/buttons/elevated_buttons/large_button.dart';
 import 'package:social_network/core/ui/buttons/elevated_buttons/medium_button.dart';
 import 'package:social_network/core/ui/buttons/elevated_buttons/small_button.dart';
+import 'package:social_network/core/ui/buttons/text_buttons/app_icon_text_button.dart';
+import 'package:social_network/core/ui/buttons/text_buttons/app_text_button.dart';
 
 class SocialNetwork extends StatelessWidget {
   const SocialNetwork({super.key});
@@ -13,7 +15,7 @@ class SocialNetwork extends StatelessWidget {
       title: 'Flutter Demo',
       theme: AppTheme.light,
       darkTheme: AppTheme.dark,
-      themeMode: ThemeMode.dark,
+      themeMode: ThemeMode.light,
       home: const MyHomePage(title: 'Flutter Demo Home Page'),
     );
   }
@@ -90,6 +92,12 @@ class _MyHomePageState extends State<MyHomePage> {
               onPressed: () {},
               isLoading: false,
               isDisabled: true,
+            ),
+            AppTextButton(onPressed: () {}, label: 'fdf'),
+            AppIconTextButton(
+              onPressed: () {},
+              label: 'sds',
+              iconPath: 'assets/icons/profileIcon.svg',
             ),
           ],
         ),

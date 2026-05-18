@@ -46,7 +46,7 @@ class BaseAppButton extends StatelessWidget {
     required this.textStyle,
     this.deletedColor,
     this.deletedTextColor,
-    this.iconPath = 'icons/loadingIcon.svg',
+    this.iconPath = 'assets/icons/loadingIcon.svg',
     required this.loadingColor,
   });
 
