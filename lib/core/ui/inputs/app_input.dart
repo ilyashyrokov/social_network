@@ -1,6 +1,10 @@
 import 'package:flutter/material.dart';
+import 'package:social_network/core/theme/app_text_styles.dart';
+import 'package:social_network/core/theme/app_theme_colors.dart';
+import 'package:social_network/core/utils/app_input_suffix_button.dart';
+import 'package:social_network/core/utils/app_input_validation_result.dart';
 
-enum AppInputType { email, password, passwordConfirm, standard }
+enum AppInputType { email, password, passwordConfirm, standard, name }
 
 class AppInput extends StatefulWidget {
   final AppInputType type;
@@ -76,6 +80,8 @@ class _AppInputState extends State<AppInput> {
       _isValid = result.isValid;
       if (showError || _wasTouched) {
         _errorText = result.errorText;
+      } else {
+        _errorText = null;
       }
     });
 
@@ -87,6 +93,7 @@ class _AppInputState extends State<AppInput> {
       _wasTouched = true;
       _validate();
     }
+    setState(() {});
   }
 
   @override
@@ -98,24 +105,45 @@ class _AppInputState extends State<AppInput> {
 
   @override
   Widget build(BuildContext context) {
+    final colors = context.colors;
+
     final bool isPassword =
         widget.type == AppInputType.password ||
         widget.type == AppInputType.passwordConfirm;
 
-    final bool showSuccess =
-        _isValid &&
-        (widget.type == AppInputType.email ||
-            widget.type == AppInputType.passwordConfirm);
+    final bool isFilled = _controller.text.isNotEmpty;
 
-    final Color mainColor = widget.disabled
-        ? AppColors.gray500
-        : (_errorText != null
-              ? AppColors.error
-              : (showSuccess ? AppColors.success : AppColors.gray800));
+    // Поле считается успешно проверенным, если оно валидно и не пустое
+    final bool isCorrect = _isValid && isFilled;
 
-    final Color hintColor = widget.disabled
-        ? AppColors.gray500
-        : AppColors.gray600;
+    // Галочка показывается для всех валидных полей, КРОМЕ паролей (там уже есть глаз)
+    final bool showSuccess = isCorrect && !isPassword;
+
+    // Цвет вводимого текста (содержимого)
+    final Color mainTextColor;
+    if (widget.disabled) {
+      mainTextColor = colors.textDisabled;
+    } else if (_errorText != null) {
+      mainTextColor = colors.textNegative;
+    } else if (isCorrect) {
+      mainTextColor = colors.textPositive;
+    } else {
+      mainTextColor = colors.textPrimary;
+    }
+
+    // Общий цвет состояния для лейбла, бордера и иконки
+    final Color stateColor;
+    if (widget.disabled) {
+      stateColor = colors.textTertiary;
+    } else if (_errorText != null) {
+      stateColor = colors.textNegative;
+    } else if (isCorrect) {
+      stateColor = colors.textPositive;
+    } else if (_focusNode.hasFocus || isFilled) {
+      stateColor = colors.textPrimary;
+    } else {
+      stateColor = colors.textTertiary;
+    }
 
     return SizedBox(
       width: widget.width ?? double.infinity,
@@ -123,26 +151,25 @@ class _AppInputState extends State<AppInput> {
         crossAxisAlignment: CrossAxisAlignment.start,
         mainAxisSize: MainAxisSize.min,
         children: [
-          Text(
-            widget.labelText ?? _getDefaultLabel(),
-            style: AppTextStyles.headline4.copyWith(color: AppColors.gray700),
-          ),
+          if (widget.labelText != null || _getDefaultLabel().isNotEmpty)
+            Text(
+              widget.labelText ?? _getDefaultLabel(),
+              style: AppTextStyles.headline2.copyWith(color: stateColor),
+            ),
           TextField(
             controller: _controller,
             focusNode: _focusNode,
             enabled: !widget.disabled,
             obscureText: isPassword ? _isObscured : false,
             obscuringCharacter: '*',
-            cursorColor: AppColors.error,
+            cursorColor: colors.textPrimary,
             keyboardType: _getKeyboardType(),
-            style: AppTextStyles.body2.copyWith(color: mainColor),
+            style: AppTextStyles.body5.copyWith(color: mainTextColor),
             onChanged: (value) {
               widget.onChanged?.call(value);
-              if (isPassword) {
-                _validate(showError: true);
-              } else if (_wasTouched) {
-                _validate(showError: true);
-              }
+              // Валидируем всегда для обновления иконки успеха,
+              // но текст ошибки показываем сразу только для паролей
+              _validate(showError: isPassword || _wasTouched);
             },
             onSubmitted: widget.onSubmitted,
             decoration: InputDecoration(
@@ -151,37 +178,25 @@ class _AppInputState extends State<AppInput> {
               floatingLabelBehavior: FloatingLabelBehavior.never,
               errorText: null,
               isDense: true,
-              contentPadding: const EdgeInsets.only(top: 8, bottom: 8),
-              hintStyle: AppTextStyles.body2.copyWith(color: hintColor),
-              disabledBorder: const UnderlineInputBorder(
-                borderSide: BorderSide(color: AppColors.gray500),
+              contentPadding: const EdgeInsets.only(top: 12, bottom: 16),
+              hintStyle: AppTextStyles.body5.copyWith(
+                color: colors.textTertiary,
+              ),
+              disabledBorder: UnderlineInputBorder(
+                borderSide: BorderSide(color: colors.textTertiary),
               ),
               enabledBorder: UnderlineInputBorder(
-                borderSide: BorderSide(
-                  color: _errorText != null
-                      ? AppColors.error
-                      : showSuccess
-                      ? AppColors.success
-                      : AppColors.gray600,
-                  width: 1.0,
-                ),
+                borderSide: BorderSide(color: stateColor, width: 1.5),
               ),
               focusedBorder: UnderlineInputBorder(
-                borderSide: BorderSide(
-                  color: _errorText != null
-                      ? AppColors.error
-                      : showSuccess
-                      ? AppColors.success
-                      : AppColors.gray800,
-                  width: 1.0,
-                ),
+                borderSide: BorderSide(color: stateColor, width: 1.5),
               ),
               suffixIcon: AppInputSuffixIcon(
                 disabled: widget.disabled,
                 isPassword: isPassword,
                 isObscured: _isObscured,
                 showSuccess: showSuccess,
-                color: mainColor,
+                color: stateColor,
                 onToggleVisibility: () {
                   setState(() {
                     _isObscured = !_isObscured;
@@ -199,8 +214,8 @@ class _AppInputState extends State<AppInput> {
               padding: const EdgeInsets.only(top: 4),
               child: Text(
                 _errorText!,
-                style: AppTextStyles.body4.copyWith(
-                  color: AppColors.error,
+                style: AppTextStyles.caption1.copyWith(
+                  color: colors.textNegative,
                   height: 1.0,
                 ),
               ),
@@ -216,9 +231,11 @@ class _AppInputState extends State<AppInput> {
         return TextInputType.emailAddress;
       case AppInputType.password:
       case AppInputType.passwordConfirm:
-        return TextInputType.visiblePassword;
+        return TextInputType.text;
       case AppInputType.name:
         return TextInputType.name;
+      case AppInputType.standard:
+        return TextInputType.text;
     }
   }
 
@@ -232,6 +249,8 @@ class _AppInputState extends State<AppInput> {
         return 'Enter your name';
       case AppInputType.passwordConfirm:
         return 'Enter your password again';
+      case AppInputType.standard:
+        return '';
     }
   }
 
@@ -245,6 +264,8 @@ class _AppInputState extends State<AppInput> {
         return 'Name';
       case AppInputType.passwordConfirm:
         return 'Password again';
+      case AppInputType.standard:
+        return '';
     }
   }
 }

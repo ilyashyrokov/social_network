@@ -5,6 +5,7 @@ import 'package:social_network/core/ui/buttons/elevated_buttons/medium_button.da
 import 'package:social_network/core/ui/buttons/elevated_buttons/small_button.dart';
 import 'package:social_network/core/ui/buttons/text_buttons/app_icon_text_button.dart';
 import 'package:social_network/core/ui/buttons/text_buttons/app_text_button.dart';
+import 'package:social_network/core/ui/inputs/app_input.dart';
 
 class SocialNetwork extends StatelessWidget {
   const SocialNetwork({super.key});
@@ -99,6 +100,8 @@ class _MyHomePageState extends State<MyHomePage> {
               label: 'sds',
               iconPath: 'assets/icons/profileIcon.svg',
             ),
+            AppInput(type: AppInputType.email),
+            AppInput(type: AppInputType.password),
           ],
         ),
       ),

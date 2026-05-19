@@ -25,7 +25,7 @@ class AppInputValidator {
         if (required && value.isEmpty) {
           error = 'Enter your e-mail';
         } else if (value.isNotEmpty) {
-          final emailRegex = RegExp(r'^[\w-\.]+@([\w-]+\.)+[\w-]{2,4}$');
+          final emailRegex = RegExp(r'^[\w.-]+@([\w-]+\.)+[\w-]{2,4}$');
           if (!emailRegex.hasMatch(value)) {
             error = 'Enter correct e-mail';
           }
@@ -51,6 +51,7 @@ class AppInputValidator {
         break;
 
       case AppInputType.standard:
+      case AppInputType.name: // Добавлен пропущенный случай для name
         if (required && value.isEmpty) {
           error = 'Value should not be empty';
         }
