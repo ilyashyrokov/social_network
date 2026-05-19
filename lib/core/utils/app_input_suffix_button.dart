@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
+import 'package:social_network/core/theme/app_theme_colors.dart';
 
 class AppInputSuffixIcon extends StatelessWidget {
   final bool disabled;
@@ -25,43 +26,56 @@ class AppInputSuffixIcon extends StatelessWidget {
 
     final List<Widget> icons = [];
 
+    // Иконка глаза для пароля (20x20)
     if (isPassword) {
       icons.add(
         GestureDetector(
           onTap: onToggleVisibility,
+          behavior: HitTestBehavior.opaque,
           child: SvgPicture.asset(
-            isObscured
-                ? 'assets/icons/eye open.svg'
-                : 'assets/icons/eye closed.svg',
+            isObscured ? 'assets/icons/eye.svg' : 'assets/icons/eyeClosed.svg',
             width: 20,
             height: 20,
-            colorFilter: const ColorFilter.mode(
-              AppColors.gray600,
-              BlendMode.srcIn,
-            ),
+            colorFilter: ColorFilter.mode(color, BlendMode.srcIn),
           ),
         ),
       );
     }
 
+    // Галочка (уменьшена до 16x16, чтобы не казалась огромной)
     if (showSuccess) {
       if (icons.isNotEmpty) {
         icons.add(const SizedBox(width: 8));
       }
 
       icons.add(
-        SvgPicture.asset('assets/icons/Check.svg', width: 20, height: 20),
+        SizedBox(
+          width: 20, // Обертка 20x20 для выравнивания с глазом
+          height: 20,
+          child: Center(
+            child: SvgPicture.asset(
+              'assets/icons/check.svg',
+              width: 16,
+              height: 16,
+              colorFilter: ColorFilter.mode(
+                context.colors.iconPositive,
+                BlendMode.srcIn,
+              ),
+            ),
+          ),
+        ),
       );
     }
 
-    if (icons.isEmpty) {
-      return const SizedBox.shrink();
-    }
+    if (icons.isEmpty) return const SizedBox.shrink();
 
     return Row(
       mainAxisSize: MainAxisSize.min,
       mainAxisAlignment: MainAxisAlignment.end,
-      children: icons,
+      children: [
+        ...icons,
+        const SizedBox(width: 12), // Отступ от правого края поля
+      ],
     );
   }
 }
