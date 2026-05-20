@@ -34,3 +34,7 @@ flutter:
           weight: 400
         - asset: assets/fonts/outfit/Outfit-SemiBold.ttf
           weight: 600
+    - family: nokwy
+      fonts:
+        - asset: assets/fonts/nokwy/Nokwy.ttf
+#          weight: 400

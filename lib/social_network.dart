@@ -1,11 +1,11 @@
 import 'package:flutter/material.dart';
+import 'package:social_network/core/theme/app_text_styles.dart';
 import 'package:social_network/core/theme/app_theme.dart';
 import 'package:social_network/core/ui/buttons/elevated_buttons/large_button.dart';
 import 'package:social_network/core/ui/buttons/elevated_buttons/medium_button.dart';
 import 'package:social_network/core/ui/buttons/elevated_buttons/small_button.dart';
-import 'package:social_network/core/ui/buttons/text_buttons/app_icon_text_button.dart';
 import 'package:social_network/core/ui/buttons/text_buttons/app_text_button.dart';
-import 'package:social_network/core/ui/inputs/app_input.dart';
+import 'package:social_network/features/onBoarding%20/presentation/widgets/onboarding_animated_icon.dart';
 
 class SocialNetwork extends StatelessWidget {
   const SocialNetwork({super.key});
@@ -94,14 +94,9 @@ class _MyHomePageState extends State<MyHomePage> {
               isLoading: false,
               isDisabled: true,
             ),
+            Text('OOOO', style: AppTextStyles.title1),
             AppTextButton(onPressed: () {}, label: 'fdf'),
-            AppIconTextButton(
-              onPressed: () {},
-              label: 'sds',
-              iconPath: 'assets/icons/profileIcon.svg',
-            ),
-            AppInput(type: AppInputType.email),
-            AppInput(type: AppInputType.password),
+            OnboardingAnimatedIcon(assetPath: 'assets/icons/onboarding1.svg'),
           ],
         ),
       ),

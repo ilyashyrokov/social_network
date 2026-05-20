@@ -6,7 +6,7 @@ class AppTextStyles {
     fontSize: 55,
     fontWeight: FontWeight.w400,
     height: 1,
-    // fontFamily: 'nokwy',
+    fontFamily: 'nokwy',
   );
 
   static TextStyle title2 = TextStyle(
