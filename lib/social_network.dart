@@ -5,6 +5,7 @@ import 'package:social_network/core/ui/buttons/elevated_buttons/large_button.dar
 import 'package:social_network/core/ui/buttons/elevated_buttons/medium_button.dart';
 import 'package:social_network/core/ui/buttons/elevated_buttons/small_button.dart';
 import 'package:social_network/core/ui/buttons/text_buttons/app_text_button.dart';
+import 'package:social_network/features/onBoarding%20/presentation/pages/onboarding_screen.dart';
 import 'package:social_network/features/onBoarding%20/presentation/widgets/onboarding_animated_icon.dart';
 
 class SocialNetwork extends StatelessWidget {
@@ -17,7 +18,7 @@ class SocialNetwork extends StatelessWidget {
       theme: AppTheme.light,
       darkTheme: AppTheme.dark,
       themeMode: ThemeMode.light,
-      home: const MyHomePage(title: 'Flutter Demo Home Page'),
+      home: Onboardingscreen(),
     );
   }
 }
