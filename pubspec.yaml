@@ -14,13 +14,19 @@ dependencies:
   flutter_svg: ^2.0.10+1
   flutter_bloc: ^9.1.1
   auto_route: ^11.1.0
+  graphql: ^5.2.4
+  graphql_flutter: ^5.3.0
+  flutter_hooks: ^0.21.3+1
+  dio: ^5.9.2
+  flutter_secure_storage: ^10.2.0
 
 dev_dependencies:
   flutter_test:
     sdk: flutter
   flutter_lints: ^6.0.0
-  auto_route_generator: ^10.5.0
-  build_runner: ^2.15.0
+  auto_route_generator: ^10.4.0
+  build_runner: ^2.4.9
+  graphql_codegen: ^3.0.1
 
 flutter:
   uses-material-design: true
@@ -41,4 +47,3 @@ flutter:
     - family: nokwy
       fonts:
         - asset: assets/fonts/nokwy/Nokwy.ttf
-#          weight: 400

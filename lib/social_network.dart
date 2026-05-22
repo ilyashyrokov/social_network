@@ -1,6 +1,10 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:social_network/core/network/graphql_client.dart';
 import 'package:social_network/core/router/auto_router_config.dart';
 import 'package:social_network/core/theme/app_theme.dart';
+import 'package:social_network/features/auth/data/repositiories/auth_repository.dart';
+import 'package:social_network/features/auth/presentation/bloc/auth_bloc.dart';
 
 final _appRouter = AppRouter();
 
@@ -9,13 +13,20 @@ class SocialNetwork extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return MaterialApp.router(
-      debugShowCheckedModeBanner: false,
-      routerConfig: _appRouter.config(),
-      title: 'Social Network',
-      theme: AppTheme.light,
-      darkTheme: AppTheme.dark,
-      themeMode: ThemeMode.light,
+    return RepositoryProvider(
+      create: (context) => AuthRepository(GraphqlClient.client),
+      child: BlocProvider(
+        create: (context) => AuthBloc(context.read<AuthRepository>())
+          ..add(AuthCheckStatusRequested()),
+        child: MaterialApp.router(
+          debugShowCheckedModeBanner: false,
+          routerConfig: _appRouter.config(),
+          title: 'Social Network',
+          theme: AppTheme.light,
+          darkTheme: AppTheme.dark,
+          themeMode: ThemeMode.light,
+        ),
+      ),
     );
   }
 }

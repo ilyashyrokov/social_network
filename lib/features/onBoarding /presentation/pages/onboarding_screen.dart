@@ -101,7 +101,9 @@ class OnboardingView extends StatelessWidget {
                             LargeButton(
                               label: 'Create an account',
                               onPressed: () {
-                                // Действие при регистрации
+                                context.router.replace(
+                                  const RegistrationRoute(),
+                                );
                               },
                             ),
                           ],

@@ -9,5 +9,6 @@ class AppRouter extends RootStackRouter {
     AutoRoute(page: Onboardingscreen.page, initial: true),
     AutoRoute(page: LoginRoute.page),
     AutoRoute(page: RegistrationRoute.page),
+    AutoRoute(page: MainRoute.page),
   ];
 }
