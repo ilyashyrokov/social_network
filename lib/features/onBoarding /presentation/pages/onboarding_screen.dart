@@ -1,8 +1,10 @@
 import 'dart:io';
 import 'dart:math' as math;
 
+import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:social_network/core/router/auto_router_config.gr.dart';
 import 'package:social_network/core/theme/app_text_styles.dart';
 import 'package:social_network/core/theme/app_theme.dart';
 import 'package:social_network/core/theme/app_theme_colors.dart';
@@ -12,6 +14,7 @@ import 'package:social_network/features/onBoarding%20/bloc/onboarding_bloc.dart'
 import 'package:social_network/features/onBoarding%20/presentation/widgets/android_loading_screen.dart';
 import 'package:social_network/features/onBoarding%20/presentation/widgets/text_container.dart';
 
+@RoutePage()
 class Onboardingscreen extends StatelessWidget {
   const Onboardingscreen({super.key});
 
@@ -84,10 +87,10 @@ class OnboardingView extends StatelessWidget {
                                     color: colors.textOnColor,
                                   ),
                                 ),
-                                const SizedBox(width: 8),
+                                const SizedBox(width: 4),
                                 AppTextButton(
                                   onPressed: () {
-                                    // context.router.replace(const LoginRoute());
+                                    context.router.replace(const LoginRoute());
                                   },
                                   label: 'Log in',
                                   isDisabled: false,
@@ -98,7 +101,9 @@ class OnboardingView extends StatelessWidget {
                             LargeButton(
                               label: 'Create an account',
                               onPressed: () {
-                                // Действие при регистрации
+                                context.router.replace(
+                                  const RegistrationRoute(),
+                                );
                               },
                             ),
                           ],

@@ -1,110 +1,31 @@
 import 'package:flutter/material.dart';
-import 'package:social_network/core/theme/app_text_styles.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:social_network/core/network/graphql_client.dart';
+import 'package:social_network/core/router/auto_router_config.dart';
 import 'package:social_network/core/theme/app_theme.dart';
-import 'package:social_network/core/ui/buttons/elevated_buttons/large_button.dart';
-import 'package:social_network/core/ui/buttons/elevated_buttons/medium_button.dart';
-import 'package:social_network/core/ui/buttons/elevated_buttons/small_button.dart';
-import 'package:social_network/core/ui/buttons/text_buttons/app_text_button.dart';
-import 'package:social_network/features/onBoarding%20/presentation/pages/onboarding_screen.dart';
-import 'package:social_network/features/onBoarding%20/presentation/widgets/onboarding_animated_icon.dart';
+import 'package:social_network/features/auth/data/repositiories/auth_repository.dart';
+import 'package:social_network/features/auth/presentation/bloc/auth_bloc.dart';
+
+final _appRouter = AppRouter();
 
 class SocialNetwork extends StatelessWidget {
   const SocialNetwork({super.key});
 
   @override
   Widget build(BuildContext context) {
-    return MaterialApp(
-      title: 'Flutter Demo',
-      theme: AppTheme.light,
-      darkTheme: AppTheme.dark,
-      themeMode: ThemeMode.light,
-      home: Onboardingscreen(),
-    );
-  }
-}
-
-class MyHomePage extends StatefulWidget {
-  const MyHomePage({super.key, required this.title});
-
-  // This widget is the home page of your application. It is stateful, meaning
-  // that it has a State object (defined below) that contains fields that affect
-  // how it looks.
-
-  // This class is the configuration for the state. It holds the values (in this
-  // case the title) provided by the parent (in this case the App widget) and
-  // used by the build method of the State. Fields in a Widget subclass are
-  // always marked "final".
-
-  final String title;
-
-  @override
-  State<MyHomePage> createState() => _MyHomePageState();
-}
-
-class _MyHomePageState extends State<MyHomePage> {
-  int _counter = 0;
-
-  void _incrementCounter() {
-    setState(() {
-      // This call to setState tells the Flutter framework that something has
-      // changed in this State, which causes it to rerun the build method below
-      // so that the display can reflect the updated values. If we changed
-      // _counter without calling setState(), then the build method would not be
-      // called again, and so nothing would appear to happen.
-      _counter++;
-    });
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    // This method is rerun every time setState is called, for instance as done
-    // by the _incrementCounter method above.
-    //
-    // The Flutter framework has been optimized to make rerunning build methods
-    // fast, so that you can just rebuild anything that needs updating rather
-    // than having to individually change instances of widgets.
-    return Scaffold(
-      appBar: AppBar(
-        // TRY THIS: Try changing the color here to a specific color (to
-        // Colors.amber, perhaps?) and trigger a hot reload to see the AppBar
-        // change color while the other colors stay the same.
-        backgroundColor: Theme.of(context).colorScheme.inversePrimary,
-        // Here we take the value from the MyHomePage object that was created by
-        // the App.build method, and use it to set our appbar title.
-        title: Text(widget.title),
-      ),
-      body: Center(
-        child: Column(
-          mainAxisAlignment: .center,
-          children: [
-            const Text('You have pushed the button this many times:'),
-            Text(
-              '$_counter',
-              style: Theme.of(context).textTheme.headlineMedium,
-            ),
-            MediumButton(
-              label: 'dd',
-              onPressed: () {},
-              isLoading: false,
-              isDelete: false,
-            ),
-            LargeButton(label: 'dd', onPressed: () {}, isLoading: false),
-            SmallButton(
-              label: 'dd',
-              onPressed: () {},
-              isLoading: false,
-              isDisabled: true,
-            ),
-            Text('OOOO', style: AppTextStyles.title1),
-            AppTextButton(onPressed: () {}, label: 'fdf'),
-            OnboardingAnimatedIcon(assetPath: 'assets/icons/onboarding1.svg'),
-          ],
+    return RepositoryProvider(
+      create: (context) => AuthRepository(GraphqlClient.client),
+      child: BlocProvider(
+        create: (context) => AuthBloc(context.read<AuthRepository>())
+          ..add(AuthCheckStatusRequested()),
+        child: MaterialApp.router(
+          debugShowCheckedModeBanner: false,
+          routerConfig: _appRouter.config(),
+          title: 'Social Network',
+          theme: AppTheme.light,
+          darkTheme: AppTheme.dark,
+          themeMode: ThemeMode.light,
         ),
-      ),
-      floatingActionButton: FloatingActionButton(
-        onPressed: _incrementCounter,
-        tooltip: 'Increment',
-        child: const Icon(Icons.add),
       ),
     );
   }
