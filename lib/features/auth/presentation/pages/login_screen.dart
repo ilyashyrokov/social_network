@@ -48,7 +48,7 @@ class _LoginScreenState extends State<LoginScreen> {
     return BlocListener<AuthBloc, AuthState>(
       listener: (context, state) {
         if (state is AuthAuthenticated) {
-          context.router.replaceAll([const MainRoute()]);
+          context.router.replaceAll([const AppRoute()]);
         } else if (state is AuthFailure) {
           ScaffoldMessenger.of(
             context,
