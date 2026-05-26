@@ -1,0 +1,73 @@
+fragment PostFields on PostModel {
+  id
+  title
+  description
+  mediaUrl
+  likesCount
+  isLiked
+  createdAt
+  author {
+    id
+    firstName
+    lastName
+    avatarUrl
+  }
+}
+
+query GetPosts($input: FindPostsRequest!) {
+  posts(input: $input) {
+    data {
+      ...PostFields
+    }
+    pageInfo {
+      afterCursor
+      count
+    }
+  }
+}
+
+query GetMyPosts($input: FindMyPostsRequest!) {
+  myPosts(input: $input) {
+    data {
+      ...PostFields
+    }
+    pageInfo {
+      afterCursor
+      count
+    }
+  }
+}
+
+query GetFavouritePosts($input: FindFavouritePostsRequest!) {
+  favouritePosts(input: $input) {
+    data {
+      ...PostFields
+    }
+    pageInfo {
+      afterCursor
+      count
+    }
+  }
+}
+
+mutation CreatePost($input: CreatePostRequest!) {
+  postCreate(input: $input) {
+    ...PostFields
+  }
+}
+
+mutation LikePost($input: PostIdRequest!) {
+  postLike(input: $input) {
+    id
+    isLiked
+    likesCount
+  }
+}
+
+mutation UnlikePost($input: PostIdRequest!) {
+  postUnlike(input: $input) {
+    id
+    isLiked
+    likesCount
+  }
+}
