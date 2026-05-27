@@ -2,6 +2,7 @@ import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
 import 'package:social_network/core/ui/app_bars/avatar_app_bar.dart';
 import 'package:social_network/core/ui/app_bars/navigation_app_bar.dart';
+import 'package:social_network/core/ui/drawer/app_drawer.dart';
 import 'package:social_network/features/favorites/presentation/pages/favorites_screen.dart';
 import 'package:social_network/features/main/presentation/pages/main_screen.dart';
 import 'package:social_network/features/my_posts/presentation/pages/my_posts_screen.dart';
@@ -35,6 +36,8 @@ class _AppScreenState extends State<AppScreen> {
         : _titles[_currentIndex];
 
     return Scaffold(
+      drawer: const AppDrawer(name: 'Имя', surname: 'Фамилия'),
+      drawerEnableOpenDragGesture: false,
       appBar: PreferredSize(
         preferredSize: const Size.fromHeight(76),
         child: SafeArea(bottom: false, child: AvatarAppBar(label: appBarLabel)),

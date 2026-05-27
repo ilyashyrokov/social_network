@@ -23,6 +23,13 @@ class AppTextStyles {
     fontFamily: 'outfit',
   );
 
+  static TextStyle title4 = TextStyle(
+    fontSize: 20,
+    fontWeight: FontWeight.w600,
+    height: 1,
+    fontFamily: 'outfit',
+  );
+
   //headlines
 
   static TextStyle headline1 = TextStyle(
