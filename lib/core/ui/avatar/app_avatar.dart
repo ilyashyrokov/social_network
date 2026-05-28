@@ -5,11 +5,7 @@ class AppAvatar extends StatelessWidget {
   final String? avatarUrl;
   final double size;
 
-  const AppAvatar({
-    super.key,
-    this.avatarUrl,
-    this.size = 40,
-  });
+  const AppAvatar({super.key, this.avatarUrl, this.size = 40});
 
   @override
   Widget build(BuildContext context) {
@@ -21,12 +17,12 @@ class AppAvatar extends StatelessWidget {
       decoration: BoxDecoration(
         shape: BoxShape.circle,
         color: colors.iconInitial,
-        image: avatarUrl != null && avatarUrl!.isNotEmpty
-            ? DecorationImage(
-                image: NetworkImage(avatarUrl!),
-                fit: BoxFit.cover,
-              )
-            : null,
+        image: DecorationImage(
+          image: avatarUrl != null && avatarUrl!.isNotEmpty
+              ? NetworkImage(avatarUrl!)
+              : AssetImage('assets/images/emptyProfile.png'),
+          fit: BoxFit.cover,
+        ),
       ),
     );
   }

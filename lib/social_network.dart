@@ -10,18 +10,29 @@ import 'package:social_network/features/auth/presentation/bloc/auth_bloc.dart';
 
 import 'core/theme/bloc/theme_bloc.dart';
 
-final _appRouter = AppRouter();
-
-class SocialNetwork extends StatelessWidget {
+class SocialNetwork extends StatefulWidget {
   const SocialNetwork({super.key});
+
+  @override
+  State<SocialNetwork> createState() => _SocialNetworkState();
+}
+
+class _SocialNetworkState extends State<SocialNetwork> {
+  late final AuthRepository _authRepository;
+  late final AppRouter _appRouter;
+
+  @override
+  void initState() {
+    super.initState();
+    _authRepository = AuthRepository(GraphqlClient.client);
+    _appRouter = AppRouter(_authRepository);
+  }
 
   @override
   Widget build(BuildContext context) {
     return MultiRepositoryProvider(
       providers: [
-        RepositoryProvider(
-          create: (context) => AuthRepository(GraphqlClient.client),
-        ),
+        RepositoryProvider.value(value: _authRepository),
         RepositoryProvider(
           create: (context) => PostsRepository(GraphqlClient.client),
         ),
@@ -30,8 +41,7 @@ class SocialNetwork extends StatelessWidget {
         providers: [
           BlocProvider(
             create: (context) =>
-                AuthBloc(context.read<AuthRepository>())
-                  ..add(AuthCheckStatusRequested()),
+                AuthBloc(_authRepository)..add(AuthCheckStatusRequested()),
           ),
           BlocProvider(create: (context) => ThemeBloc()),
         ],
@@ -43,7 +53,6 @@ class SocialNetwork extends StatelessWidget {
               title: 'Social Network',
               theme: AppTheme.light,
               darkTheme: AppTheme.dark,
-
               themeMode: state.themeMode,
             );
           },
