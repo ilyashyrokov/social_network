@@ -31,6 +31,7 @@ class PostsRepository {
       QueryOptions(
         document: documentNodeQueryGetMyPosts,
         variables: Variables$Query$GetMyPosts(input: input).toJson(),
+        fetchPolicy: FetchPolicy.networkOnly,
         parserFn: (data) => Query$GetMyPosts.fromJson(data),
       ),
     );
@@ -53,7 +54,20 @@ class PostsRepository {
     return result.parsedData?.favouritePosts.data ?? [];
   }
 
-  // 4. Переключение лайка
+  // 4. Создание поста
+  Future<Fragment$PostFields> createPost(Input$CreatePostRequest input) async {
+    final result = await _client.mutate(
+      MutationOptions(
+        document: documentNodeMutationCreatePost,
+        variables: Variables$Mutation$CreatePost(input: input).toJson(),
+        parserFn: (data) => Mutation$CreatePost.fromJson(data),
+      ),
+    );
+    if (result.hasException) throw result.exception!;
+    return result.parsedData!.postCreate;
+  }
+
+  // 5. Переключение лайка
   Future<void> toggleLike(String id, bool isCurrentlyLiked) async {
     final options = MutationOptions(
       document: isCurrentlyLiked

@@ -3,17 +3,17 @@ import 'dart:io';
 import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:image_picker/image_picker.dart';
 import 'package:social_network/core/theme/app_dimensions.dart';
 import 'package:social_network/core/theme/app_text_styles.dart';
 import 'package:social_network/core/theme/app_theme_colors.dart';
+import 'package:social_network/core/ui/app_bars/exit_app_bar.dart';
 import 'package:social_network/core/ui/avatar/app_avatar.dart';
-import 'package:social_network/core/ui/buttons/icon_buttons/app_icon_button.dart';
 import 'package:social_network/core/ui/buttons/icon_buttons/round_icon_buttons/round_icon_button.dart';
 import 'package:social_network/core/ui/buttons/text_buttons/app_text_button.dart';
 import 'package:social_network/core/ui/contols/radio_button/app_radio_button.dart';
 import 'package:social_network/core/ui/date_picker/app_date_picker.dart';
 import 'package:social_network/core/ui/inputs/app_input.dart';
+import 'package:social_network/core/utils/show_image_action_sheet.dart';
 import 'package:social_network/features/auth/presentation/bloc/auth_bloc.dart';
 import 'package:social_network/features/profile/presentation/bloc/profile_bloc.dart';
 import 'package:social_network/graphql/generated/schema.graphql.dart';
@@ -92,16 +92,6 @@ class _ProfileScreenState extends State<ProfileScreen> {
     super.dispose();
   }
 
-  Future<void> _pickImage() async {
-    final picker = ImagePicker();
-    final image = await picker.pickImage(source: ImageSource.gallery);
-    if (image != null) {
-      setState(() {
-        _selectedImage = File(image.path);
-      });
-    }
-  }
-
   void _showDatePicker() {
     AppDatePicker.show(
       context,
@@ -119,15 +109,9 @@ class _ProfileScreenState extends State<ProfileScreen> {
   void _onSave() {
     final request = Input$EditProfileRequest(
       email: _emailController.text,
-      firstName: _firstNameController.text.isEmpty
-          ? null
-          : _firstNameController.text,
-      lastName: _lastNameController.text.isEmpty
-          ? null
-          : _lastNameController.text,
-      middleName: _surnameController.text.isEmpty
-          ? null
-          : _surnameController.text,
+      firstName: _firstNameController.text.isEmpty ? null : _firstNameController.text,
+      lastName: _lastNameController.text.isEmpty ? null : _lastNameController.text,
+      middleName: _surnameController.text.isEmpty ? null : _surnameController.text,
       phone: _phoneController.text.isEmpty ? null : _phoneController.text,
       country: _countryController.text.isEmpty ? null : _countryController.text,
       gender: _selectedGender,
@@ -138,9 +122,17 @@ class _ProfileScreenState extends State<ProfileScreen> {
     context.read<ProfileBloc>().add(ProfileUpdateRequested(request));
   }
 
+  void _onDeletePhoto() {
+    setState(() {
+      _selectedImage = null;
+      _initialAvatarUrl = null;
+    });
+  }
+
   @override
   Widget build(BuildContext context) {
     final colors = context.colors;
+
     return BlocListener<ProfileBloc, ProfileState>(
       listener: (context, state) {
         if (state is ProfileSuccess) {
@@ -155,42 +147,28 @@ class _ProfileScreenState extends State<ProfileScreen> {
         }
       },
       child: Scaffold(
+        appBar: ExitAppBar(
+          title: 'Profile',
+          actionButton: BlocBuilder<ProfileBloc, ProfileState>(
+            builder: (context, state) {
+              if (state is ProfileLoading) {
+                return const SizedBox(
+                  width: 24,
+                  height: 24,
+                  child: CircularProgressIndicator(strokeWidth: 2),
+                );
+              }
+              return AppTextButton(onPressed: _onSave, label: 'Done');
+            },
+          ),
+        ),
         body: SafeArea(
           child: SingleChildScrollView(
             child: Padding(
-              padding: AppDimensions.profileScreenPadding,
+              padding: AppDimensions.appScreenPadding,
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                    children: [
-                      AppIconButton(
-                        onPressed: () {
-                          context.router.pop();
-                        },
-                        iconPath: 'assets/icons/arrow.svg',
-                      ),
-                      Text(
-                        'Profile',
-                        style: AppTextStyles.headline1.copyWith(
-                          color: colors.textPrimary,
-                        ),
-                      ),
-                      BlocBuilder<ProfileBloc, ProfileState>(
-                        builder: (context, state) {
-                          if (state is ProfileLoading) {
-                            return const SizedBox(
-                              width: 24,
-                              height: 24,
-                              child: CircularProgressIndicator(strokeWidth: 2),
-                            );
-                          }
-                          return AppTextButton(onPressed: _onSave, label: 'Done');
-                        },
-                      ),
-                    ],
-                  ),
                   const SizedBox(height: 33),
                   Center(
                     child: Stack(
@@ -208,7 +186,10 @@ class _ProfileScreenState extends State<ProfileScreen> {
                                   ),
                                 ),
                               )
-                            : AppAvatar(size: 160, avatarUrl: _initialAvatarUrl),
+                            : AppAvatar(
+                                size: 160,
+                                avatarUrl: _initialAvatarUrl,
+                              ),
                         Positioned(
                           bottom: 0,
                           left: 122,
@@ -216,7 +197,16 @@ class _ProfileScreenState extends State<ProfileScreen> {
                             iconPath: 'assets/icons/camera.svg',
                             size: 38,
                             iconSize: 22,
-                            onPressed: _pickImage,
+                            onPressed: () => showImageActionSheet(
+                              context,
+                              onImagePicked: (file) {
+                                setState(() {
+                                  _selectedImage = file;
+                                });
+                              },
+                              showDelete: true,
+                              onDelete: _onDeletePhoto,
+                            ),
                           ),
                         ),
                       ],
@@ -225,9 +215,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                   const SizedBox(height: 32),
                   Text(
                     'Personal info',
-                    style: AppTextStyles.body1.copyWith(
-                      color: colors.textPrimary,
-                    ),
+                    style: AppTextStyles.body1.copyWith(color: colors.textPrimary),
                   ),
                   const SizedBox(height: 16),
                   AppInput(
@@ -253,9 +241,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                   const SizedBox(height: 32),
                   Text(
                     'Gender',
-                    style: AppTextStyles.body1.copyWith(
-                      color: colors.textPrimary,
-                    ),
+                    style: AppTextStyles.body1.copyWith(color: colors.textPrimary),
                   ),
                   const SizedBox(height: 16),
                   AppRadioSelector<Enum$GenderType?>(
@@ -271,9 +257,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                   const SizedBox(height: 16),
                   Text(
                     'Date of birth',
-                    style: AppTextStyles.body1.copyWith(
-                      color: colors.textPrimary,
-                    ),
+                    style: AppTextStyles.body1.copyWith(color: colors.textPrimary),
                   ),
                   const SizedBox(height: 16),
                   AppInput(
@@ -287,9 +271,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                   const SizedBox(height: 32),
                   Text(
                     'Account info',
-                    style: AppTextStyles.body1.copyWith(
-                      color: colors.textPrimary,
-                    ),
+                    style: AppTextStyles.body1.copyWith(color: colors.textPrimary),
                   ),
                   const SizedBox(height: 16),
                   AppInput(
@@ -312,6 +294,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                     labelText: 'Country',
                     hintText: 'Enter your country',
                   ),
+                  const SizedBox(height: 24),
                 ],
               ),
             ),

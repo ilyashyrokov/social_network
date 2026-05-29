@@ -1,4 +1,5 @@
 import '../../graphql/schema.graphql.dart';
+import 'graphql/post_fields.graphql.dart';
 import 'package:gql/ast.dart';
 
 class Fragment$PostFields {

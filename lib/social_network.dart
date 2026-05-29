@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:social_network/core/data/repositories/posts_repository.dart';
+import 'package:social_network/core/data/repositories/s3_repository.dart';
 import 'package:social_network/core/network/graphql_client.dart';
 import 'package:social_network/core/router/auto_router_config.dart';
 import 'package:social_network/core/theme/app_theme.dart';
@@ -22,6 +23,7 @@ class SocialNetwork extends StatefulWidget {
 class _SocialNetworkState extends State<SocialNetwork> {
   late final AuthRepository _authRepository;
   late final ProfileRepository _profileRepository;
+  late final S3Repository _s3Repository;
   late final AppRouter _appRouter;
 
   @override
@@ -29,6 +31,7 @@ class _SocialNetworkState extends State<SocialNetwork> {
     super.initState();
     _authRepository = AuthRepository(GraphqlClient.client);
     _profileRepository = ProfileRepository(GraphqlClient.client);
+    _s3Repository = S3Repository();
     _appRouter = AppRouter(_authRepository);
   }
 
@@ -38,6 +41,7 @@ class _SocialNetworkState extends State<SocialNetwork> {
       providers: [
         RepositoryProvider.value(value: _authRepository),
         RepositoryProvider.value(value: _profileRepository),
+        RepositoryProvider.value(value: _s3Repository),
         RepositoryProvider(
           create: (context) => PostsRepository(GraphqlClient.client),
         ),
@@ -49,7 +53,7 @@ class _SocialNetworkState extends State<SocialNetwork> {
                 AuthBloc(_authRepository)..add(AuthCheckStatusRequested()),
           ),
           BlocProvider(
-            create: (context) => ProfileBloc(_profileRepository),
+            create: (context) => ProfileBloc(_profileRepository, _s3Repository),
           ),
           BlocProvider(create: (context) => ThemeBloc()),
         ],
