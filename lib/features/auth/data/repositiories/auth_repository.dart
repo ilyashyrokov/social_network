@@ -3,6 +3,7 @@ import 'package:graphql_flutter/graphql_flutter.dart';
 
 import '../../../../graphql/schema.graphql.dart';
 import '../auth_mutations.graphql.graphql.dart';
+import '../auth_queries.graphql.graphql.dart';
 
 class AuthRepository {
   final GraphQLClient _client;
@@ -62,6 +63,20 @@ class AuthRepository {
       await _storage.write(key: 'auth_token', value: token);
     }
     return token;
+  }
+
+  Future<Query$userMe$userMe?> getCurrentUser() async {
+    final result = await _client.query(
+      QueryOptions(
+        document: documentNodeQueryuserMe,
+        fetchPolicy: FetchPolicy.networkOnly,
+        parserFn: (data) => Query$userMe.fromJson(data),
+      ),
+    );
+
+    if (result.hasException) return null;
+
+    return result.parsedData?.userMe;
   }
 
   Future<void> logout() async {

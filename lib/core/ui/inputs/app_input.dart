@@ -20,6 +20,8 @@ class AppInput extends StatefulWidget {
   final bool required;
   final FocusNode? focusNode;
   final bool disabled;
+  final bool readOnly;
+  final VoidCallback? onTap;
   final double? width;
 
   const AppInput({
@@ -37,6 +39,8 @@ class AppInput extends StatefulWidget {
     this.required = true,
     this.focusNode,
     this.disabled = false,
+    this.readOnly = false,
+    this.onTap,
     this.width,
   });
 
@@ -160,6 +164,8 @@ class _AppInputState extends State<AppInput> {
             controller: _controller,
             focusNode: _focusNode,
             enabled: !widget.disabled,
+            readOnly: widget.readOnly,
+            onTap: widget.onTap,
             obscureText: isPassword ? _isObscured : false,
             obscuringCharacter: '*',
             cursorColor: colors.textPrimary,

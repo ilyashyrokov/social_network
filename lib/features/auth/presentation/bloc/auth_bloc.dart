@@ -1,5 +1,6 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 import '../../data/repositiories/auth_repository.dart';
+import '../../data/auth_queries.graphql.graphql.dart';
 
 part 'auth_event.dart';
 part 'auth_state.dart';
@@ -11,7 +12,8 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
     on<AuthCheckStatusRequested>((event, emit) async {
       final token = await repository.getToken();
       if (token != null) {
-        emit(AuthAuthenticated(token));
+        final user = await repository.getCurrentUser();
+        emit(AuthAuthenticated(token, user: user));
       } else {
         emit(AuthUnauthenticated());
       }
@@ -22,7 +24,8 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
       try {
         final token = await repository.login(event.email, event.password);
         if (token != null) {
-          emit(AuthAuthenticated(token));
+          final user = await repository.getCurrentUser();
+          emit(AuthAuthenticated(token, user: user));
         } else {
           emit(AuthUnauthenticated());
         }
@@ -40,7 +43,8 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
           passwordConfirm: event.passwordConfirm,
         );
         if (token != null) {
-          emit(AuthAuthenticated(token));
+          final user = await repository.getCurrentUser();
+          emit(AuthAuthenticated(token, user: user));
         } else {
           emit(AuthUnauthenticated());
         }
@@ -52,6 +56,13 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
     on<AuthLogoutRequested>((event, emit) async {
       await repository.logout();
       emit(AuthUnauthenticated());
+    });
+
+    on<AuthUserUpdated>((event, emit) {
+      if (state is AuthAuthenticated) {
+        final currentState = state as AuthAuthenticated;
+        emit(AuthAuthenticated(currentState.token, user: event.user));
+      }
     });
   }
 }

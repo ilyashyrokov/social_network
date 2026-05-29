@@ -7,4 +7,11 @@ abstract class AppDimensions {
     16,
     28,
   );
+
+  static const EdgeInsets profileScreenPadding = EdgeInsets.fromLTRB(
+    16,
+    15,
+    16,
+    24,
+  );
 }

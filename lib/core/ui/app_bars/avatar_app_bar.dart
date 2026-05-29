@@ -1,12 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:social_network/core/theme/app_text_styles.dart';
 import 'package:social_network/core/theme/app_theme_colors.dart';
+import 'package:social_network/core/ui/avatar/app_avatar.dart';
 
 class AvatarAppBar extends StatelessWidget implements PreferredSizeWidget {
   final String label;
-  final Image? avatar;
+  final String? avatarUrl;
 
-  const AvatarAppBar({super.key, required this.label, this.avatar});
+  const AvatarAppBar({super.key, required this.label, this.avatarUrl});
 
   @override
   Size get preferredSize => const Size.fromHeight(76);
@@ -33,19 +34,10 @@ class AvatarAppBar extends StatelessWidget implements PreferredSizeWidget {
             ),
           ),
           GestureDetector(
-            onTap: () {},
-            child: Container(
-              width: 40,
-              height: 40,
-              decoration: BoxDecoration(
-                shape: BoxShape.circle,
-                color: avatar == null ? Colors.grey : null,
-                image: avatar != null
-                    ? DecorationImage(image: avatar!.image, fit: BoxFit.cover)
-                    : null,
-              ),
-              child: avatar == null ? null : const SizedBox.shrink(),
-            ),
+            onTap: () {
+              Scaffold.of(context).openDrawer();
+            },
+            child: AppAvatar(avatarUrl: avatarUrl),
           ),
         ],
       ),

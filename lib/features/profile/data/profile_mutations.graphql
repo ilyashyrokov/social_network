@@ -1,0 +1,26 @@
+mutation EditProfile($input: EditProfileRequest!) {
+  userEditProfile(input: $input) {
+    user {
+      avatarUrl
+      birthDate
+      country
+      createdAt
+      email
+      firstName
+      gender
+      id
+      lastName
+      middleName
+      phone
+      updatedAt
+    }
+    problem {
+      ... on EmailAlreadyUsedProblem {
+        message
+      }
+      ... on PhoneAlreadyUsedProblem {
+        message
+      }
+    }
+  }
+}

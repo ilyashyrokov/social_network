@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:social_network/core/theme/app_text_styles.dart';
 import 'package:social_network/core/theme/app_theme_colors.dart';
+import 'package:social_network/core/ui/avatar/app_avatar.dart';
 import 'package:social_network/core/ui/buttons/icon_buttons/app_icon_button.dart';
 
 class PostWidget extends StatefulWidget {
@@ -126,22 +127,9 @@ class _PostWidgetState extends State<PostWidget> {
             children: [
               Row(
                 children: [
-                  Container(
-                    width: 24,
-                    height: 24,
-                    decoration: BoxDecoration(
-                      shape: BoxShape.circle,
-                      color: Colors.grey,
-
-                      image:
-                          widget.avatarPictureUrl != null &&
-                              widget.avatarPictureUrl!.isNotEmpty
-                          ? DecorationImage(
-                              image: NetworkImage(widget.avatarPictureUrl!),
-                              fit: BoxFit.cover,
-                            )
-                          : null,
-                    ),
+                  AppAvatar(
+                    avatarUrl: widget.avatarPictureUrl,
+                    size: 24,
                   ),
 
                   const SizedBox(width: 8),

@@ -8,7 +8,8 @@ class AuthLoading extends AuthState {}
 
 class AuthAuthenticated extends AuthState {
   final String token;
-  AuthAuthenticated(this.token);
+  final Query$userMe$userMe? user;
+  AuthAuthenticated(this.token, {this.user});
 }
 
 class AuthUnauthenticated extends AuthState {}

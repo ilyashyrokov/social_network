@@ -4,36 +4,66 @@ import 'package:social_network/core/data/repositories/posts_repository.dart';
 import 'package:social_network/core/network/graphql_client.dart';
 import 'package:social_network/core/router/auto_router_config.dart';
 import 'package:social_network/core/theme/app_theme.dart';
+import 'package:social_network/core/theme/bloc/theme_state.dart';
 import 'package:social_network/features/auth/data/repositiories/auth_repository.dart';
 import 'package:social_network/features/auth/presentation/bloc/auth_bloc.dart';
+import 'package:social_network/features/profile/data/repositories/profile_repository.dart';
+import 'package:social_network/features/profile/presentation/bloc/profile_bloc.dart';
 
-final _appRouter = AppRouter();
+import 'core/theme/bloc/theme_bloc.dart';
 
-class SocialNetwork extends StatelessWidget {
+class SocialNetwork extends StatefulWidget {
   const SocialNetwork({super.key});
+
+  @override
+  State<SocialNetwork> createState() => _SocialNetworkState();
+}
+
+class _SocialNetworkState extends State<SocialNetwork> {
+  late final AuthRepository _authRepository;
+  late final ProfileRepository _profileRepository;
+  late final AppRouter _appRouter;
+
+  @override
+  void initState() {
+    super.initState();
+    _authRepository = AuthRepository(GraphqlClient.client);
+    _profileRepository = ProfileRepository(GraphqlClient.client);
+    _appRouter = AppRouter(_authRepository);
+  }
 
   @override
   Widget build(BuildContext context) {
     return MultiRepositoryProvider(
       providers: [
-        RepositoryProvider(
-          create: (context) => AuthRepository(GraphqlClient.client),
-        ),
+        RepositoryProvider.value(value: _authRepository),
+        RepositoryProvider.value(value: _profileRepository),
         RepositoryProvider(
           create: (context) => PostsRepository(GraphqlClient.client),
         ),
       ],
-      child: BlocProvider(
-        create: (context) =>
-            AuthBloc(context.read<AuthRepository>())
-              ..add(AuthCheckStatusRequested()),
-        child: MaterialApp.router(
-          debugShowCheckedModeBanner: false,
-          routerConfig: _appRouter.config(),
-          title: 'Social Network',
-          theme: AppTheme.dark,
-          darkTheme: AppTheme.dark,
-          themeMode: ThemeMode.light,
+      child: MultiBlocProvider(
+        providers: [
+          BlocProvider(
+            create: (context) =>
+                AuthBloc(_authRepository)..add(AuthCheckStatusRequested()),
+          ),
+          BlocProvider(
+            create: (context) => ProfileBloc(_profileRepository),
+          ),
+          BlocProvider(create: (context) => ThemeBloc()),
+        ],
+        child: BlocBuilder<ThemeBloc, ThemeState>(
+          builder: (context, state) {
+            return MaterialApp.router(
+              debugShowCheckedModeBanner: false,
+              routerConfig: _appRouter.config(),
+              title: 'Social Network',
+              theme: AppTheme.light,
+              darkTheme: AppTheme.dark,
+              themeMode: state.themeMode,
+            );
+          },
         ),
       ),
     );

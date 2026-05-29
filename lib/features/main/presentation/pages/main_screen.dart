@@ -23,7 +23,7 @@ class _MainScreenState extends State<MainScreen> {
             description: 'dddd',
             date: '27.02.2005',
             postPictureUrl: 'deded',
-            avatarPictureUrl: 'fefff',
+            // avatarPictureUrl: 'fefff',
             authorName: 'deded',
             likesCount: 22,
             isLiked: true,

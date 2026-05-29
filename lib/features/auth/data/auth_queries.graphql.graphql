@@ -1,0 +1,16 @@
+query userMe {
+  userMe {
+    id
+    email
+    firstName
+    lastName
+    avatarUrl
+    middleName
+    phone
+    birthDate
+    country
+    gender
+    createdAt
+    updatedAt
+  }
+}
