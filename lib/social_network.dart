@@ -7,6 +7,8 @@ import 'package:social_network/core/theme/app_theme.dart';
 import 'package:social_network/core/theme/bloc/theme_state.dart';
 import 'package:social_network/features/auth/data/repositiories/auth_repository.dart';
 import 'package:social_network/features/auth/presentation/bloc/auth_bloc.dart';
+import 'package:social_network/features/profile/data/repositories/profile_repository.dart';
+import 'package:social_network/features/profile/presentation/bloc/profile_bloc.dart';
 
 import 'core/theme/bloc/theme_bloc.dart';
 
@@ -19,12 +21,14 @@ class SocialNetwork extends StatefulWidget {
 
 class _SocialNetworkState extends State<SocialNetwork> {
   late final AuthRepository _authRepository;
+  late final ProfileRepository _profileRepository;
   late final AppRouter _appRouter;
 
   @override
   void initState() {
     super.initState();
     _authRepository = AuthRepository(GraphqlClient.client);
+    _profileRepository = ProfileRepository(GraphqlClient.client);
     _appRouter = AppRouter(_authRepository);
   }
 
@@ -33,6 +37,7 @@ class _SocialNetworkState extends State<SocialNetwork> {
     return MultiRepositoryProvider(
       providers: [
         RepositoryProvider.value(value: _authRepository),
+        RepositoryProvider.value(value: _profileRepository),
         RepositoryProvider(
           create: (context) => PostsRepository(GraphqlClient.client),
         ),
@@ -42,6 +47,9 @@ class _SocialNetworkState extends State<SocialNetwork> {
           BlocProvider(
             create: (context) =>
                 AuthBloc(_authRepository)..add(AuthCheckStatusRequested()),
+          ),
+          BlocProvider(
+            create: (context) => ProfileBloc(_profileRepository),
           ),
           BlocProvider(create: (context) => ThemeBloc()),
         ],

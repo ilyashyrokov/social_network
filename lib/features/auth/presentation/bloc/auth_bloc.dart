@@ -57,5 +57,12 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
       await repository.logout();
       emit(AuthUnauthenticated());
     });
+
+    on<AuthUserUpdated>((event, emit) {
+      if (state is AuthAuthenticated) {
+        final currentState = state as AuthAuthenticated;
+        emit(AuthAuthenticated(currentState.token, user: event.user));
+      }
+    });
   }
 }
