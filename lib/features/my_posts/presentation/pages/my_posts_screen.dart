@@ -1,15 +1,74 @@
+import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:social_network/core/data/repositories/posts_repository.dart';
+import 'package:social_network/core/router/auto_router_config.gr.dart';
+import 'package:social_network/core/theme/app_theme_colors.dart';
+import 'package:social_network/core/ui/buttons/icon_buttons/round_icon_buttons/round_icon_button.dart';
+import 'package:social_network/core/ui/post/post_widget.dart';
+import 'package:social_network/features/my_posts/presentation/bloc/my_posts_bloc.dart';
 
-class MyPostsScreen extends StatefulWidget {
+@RoutePage()
+class MyPostsScreen extends StatelessWidget {
   const MyPostsScreen({super.key});
 
   @override
-  State<MyPostsScreen> createState() => _MyPostsScreenState();
-}
-
-class _MyPostsScreenState extends State<MyPostsScreen> {
-  @override
   Widget build(BuildContext context) {
-    return Scaffold();
+    return BlocProvider(
+      create: (context) =>
+          MyPostsBloc(context.read<PostsRepository>())
+            ..add(MyPostsLoadRequested()),
+      child: Scaffold(
+        backgroundColor: context.colors.bgPrimary,
+        body: BlocBuilder<MyPostsBloc, MyPostsState>(
+          builder: (context, state) {
+            if (state is MyPostsLoadInProgress) {
+              return const Center(child: CircularProgressIndicator());
+            }
+
+            if (state is MyPostsLoadSuccess) {
+              return ListView.builder(
+                itemCount: state.posts.length,
+                itemBuilder: (context, index) {
+                  final post = state.posts[index];
+                  return PostWidget(
+                    title: post.title,
+                    description: post.description,
+                    date: post.createdAt,
+                    postPictureUrl: post.mediaUrl,
+                    avatarPictureUrl: post.author.avatarUrl,
+                    authorName: post.author.firstName ?? 'Undefined',
+                    authorSurname: post.author.lastName,
+                    likesCount: post.likesCount.toInt(),
+                    isLiked: post.isLiked,
+                  );
+                },
+              );
+            }
+
+            if (state is MyPostsLoadFailure) {
+              return Center(child: Text(state.message));
+            }
+
+            return const SizedBox.shrink();
+          },
+        ),
+        floatingActionButton: Builder(
+          builder: (context) => RoundIconButton(
+            size: 56,
+            iconSize: 24,
+            onPressed: () async {
+              final success = await context.router.push(const AddPostRoute());
+              if (success == true && context.mounted) {
+                context.read<MyPostsBloc>().add(
+                  MyPostsLoadRequested(isRefresh: true),
+                );
+              }
+            },
+            iconPath: 'assets/icons/add.svg',
+          ),
+        ),
+      ),
+    );
   }
 }
