@@ -12,7 +12,8 @@ class AddPostBloc extends Bloc<AddPostEvent, AddPostState> {
   final PostsRepository _postsRepository;
   final S3Repository _s3Repository;
 
-  AddPostBloc(this._postsRepository, this._s3Repository) : super(AddPostInitial()) {
+  AddPostBloc(this._postsRepository, this._s3Repository)
+    : super(AddPostInitial()) {
     on<AddPostSubmitted>(_onSubmitted);
   }
 
@@ -27,10 +28,8 @@ class AddPostBloc extends Bloc<AddPostEvent, AddPostState> {
 
     emit(AddPostInProgress());
     try {
-      // 1. Загружаем изображение на S3 и получаем чистую ссылку без query параметров
       final mediaUrl = await _s3Repository.uploadImage(event.image!, 'POSTS');
 
-      // 2. Отправляем чистую ссылку в GraphQL запрос для создания поста
       await _postsRepository.createPost(
         Input$CreatePostRequest(
           title: event.title,

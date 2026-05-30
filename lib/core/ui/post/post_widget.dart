@@ -5,6 +5,7 @@ import 'package:social_network/core/ui/avatar/app_avatar.dart';
 import 'package:social_network/core/ui/buttons/icon_buttons/app_icon_button.dart';
 
 class PostWidget extends StatefulWidget {
+  final String id;
   final String title;
   final String description;
   final String date;
@@ -14,9 +15,11 @@ class PostWidget extends StatefulWidget {
   final String? authorSurname;
   final int likesCount;
   final bool isLiked;
+  final Function(bool isCurrentlyLiked)? onLikeTap;
 
   const PostWidget({
     super.key,
+    required this.id,
     required this.title,
     required this.description,
     required this.date,
@@ -26,6 +29,7 @@ class PostWidget extends StatefulWidget {
     required this.likesCount,
     required this.isLiked,
     this.authorSurname,
+    this.onLikeTap,
   });
 
   @override
@@ -39,27 +43,39 @@ class _PostWidgetState extends State<PostWidget> {
   @override
   void initState() {
     super.initState();
-
     isLiked = widget.isLiked;
     likesCount = widget.likesCount;
   }
 
+  @override
+  void didUpdateWidget(covariant PostWidget oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    // Это исправляет проблему, когда лайк обновился на другом экране
+    if (oldWidget.isLiked != widget.isLiked ||
+        oldWidget.likesCount != widget.likesCount) {
+      setState(() {
+        isLiked = widget.isLiked;
+        likesCount = widget.likesCount;
+      });
+    }
+  }
+
   void toggleLike() {
+    final bool wasLiked = isLiked;
     setState(() {
       isLiked = !isLiked;
-
       if (isLiked) {
         likesCount++;
       } else {
-        likesCount--;
+        likesCount = likesCount > 0 ? likesCount - 1 : 0;
       }
     });
+    widget.onLikeTap?.call(wasLiked);
   }
 
   @override
   Widget build(BuildContext context) {
     final colors = context.colors;
-
     final String authorDisplayName =
         (widget.authorSurname != null && widget.authorSurname!.isNotEmpty)
         ? '${widget.authorName} ${widget.authorSurname![0]}.'
@@ -86,9 +102,7 @@ class _PostWidgetState extends State<PostWidget> {
               ),
             ],
           ),
-
           const SizedBox(height: 12),
-
           ClipRRect(
             borderRadius: BorderRadius.circular(17),
             child: Image.network(
@@ -96,44 +110,22 @@ class _PostWidgetState extends State<PostWidget> {
               height: 226,
               width: double.infinity,
               fit: BoxFit.cover,
-
-              loadingBuilder: (context, child, loadingProgress) {
-                if (loadingProgress == null) {
-                  return child;
-                }
-
-                return Container(
-                  height: 226,
-                  color: colors.bgPrimary,
-                  child: const Center(child: CircularProgressIndicator()),
-                );
-              },
-
-              errorBuilder: (context, error, stackTrace) {
-                return Image.asset(
-                  'assets/images/onboardingImage.jpg',
-                  height: 226,
-                  width: double.infinity,
-                  fit: BoxFit.cover,
-                );
-              },
+              errorBuilder: (context, error, stackTrace) => Image.asset(
+                'assets/images/onboardingImage.jpg',
+                height: 226,
+                width: double.infinity,
+                fit: BoxFit.cover,
+              ),
             ),
           ),
-
           const SizedBox(height: 20),
-
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
               Row(
                 children: [
-                  AppAvatar(
-                    avatarUrl: widget.avatarPictureUrl,
-                    size: 24,
-                  ),
-
+                  AppAvatar(avatarUrl: widget.avatarPictureUrl, size: 24),
                   const SizedBox(width: 8),
-
                   Text(
                     authorDisplayName,
                     style: AppTextStyles.body6.copyWith(
@@ -142,34 +134,25 @@ class _PostWidgetState extends State<PostWidget> {
                   ),
                 ],
               ),
-
               Row(
                 children: [
                   AppIconButton(
                     onPressed: toggleLike,
                     iconPath: 'assets/icons/Union.svg',
                     size: 20,
-
                     color: isLiked ? colors.iconAccent : colors.iconSecondary,
-
                     pressedColor: colors.iconAccent,
                   ),
-
                   const SizedBox(width: 8),
-
                   Text(
                     likesCount.toString(),
                     style: AppTextStyles.body6.copyWith(
                       color: colors.iconSecondary,
                     ),
                   ),
-
                   const SizedBox(width: 16),
-
                   AppIconButton(
-                    onPressed: () {
-                      debugPrint('Share tapped');
-                    },
+                    onPressed: () {},
                     iconPath: 'assets/icons/share.svg',
                     size: 20,
                     color: colors.iconPrimary,

@@ -27,11 +27,12 @@ class MyPostsScreen extends StatelessWidget {
             }
 
             if (state is MyPostsLoadSuccess) {
-              return ListView.builder(
+              return ListView.separated(
                 itemCount: state.posts.length,
                 itemBuilder: (context, index) {
                   final post = state.posts[index];
                   return PostWidget(
+                    id: post.id,
                     title: post.title,
                     description: post.description,
                     date: post.createdAt,
@@ -41,8 +42,17 @@ class MyPostsScreen extends StatelessWidget {
                     authorSurname: post.author.lastName,
                     likesCount: post.likesCount.toInt(),
                     isLiked: post.isLiked,
+                    onLikeTap: (wasLiked) {
+                      // Отправляем запрос в репозиторий для сохранения лайка на сервере
+                      context.read<PostsRepository>().toggleLike(
+                        post.id,
+                        wasLiked,
+                        post: post,
+                      );
+                    },
                   );
                 },
+                separatorBuilder: (context, index) => const SizedBox(height: 4),
               );
             }
 
