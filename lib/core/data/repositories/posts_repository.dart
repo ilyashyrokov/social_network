@@ -1,14 +1,27 @@
+import 'dart:async';
+
 import 'package:graphql_flutter/graphql_flutter.dart';
 
 import '../../../graphql/schema.graphql.dart';
 import '../posts.graphql.dart';
 
+class PostLikeChanged {
+  final String postId;
+  final bool isLiked;
+  final Fragment$PostFields? post;
+
+  PostLikeChanged({required this.postId, required this.isLiked, this.post});
+}
+
 class PostsRepository {
   final GraphQLClient _client;
 
+  final _likeChangeController = StreamController<PostLikeChanged>.broadcast();
+
+  Stream<PostLikeChanged> get onLikeChanged => _likeChangeController.stream;
+
   PostsRepository(this._client);
 
-  // 1. Лента (Все посты)
   Future<List<Fragment$PostFields>> getFeed(
     Input$FindPostsRequest input,
   ) async {
@@ -23,7 +36,6 @@ class PostsRepository {
     return result.parsedData?.posts.data ?? [];
   }
 
-  // 2. Мои посты
   Future<List<Fragment$PostFields>> getMyPosts(
     Input$FindMyPostsRequest input,
   ) async {
@@ -39,7 +51,6 @@ class PostsRepository {
     return result.parsedData?.myPosts.data ?? [];
   }
 
-  // 3. Лайкнутые (Избранные) посты
   Future<List<Fragment$PostFields>> getLikedPosts(
     Input$FindFavouritePostsRequest input,
   ) async {
@@ -47,6 +58,7 @@ class PostsRepository {
       QueryOptions(
         document: documentNodeQueryGetFavouritePosts,
         variables: Variables$Query$GetFavouritePosts(input: input).toJson(),
+        fetchPolicy: FetchPolicy.networkOnly,
         parserFn: (data) => Query$GetFavouritePosts.fromJson(data),
       ),
     );
@@ -54,7 +66,6 @@ class PostsRepository {
     return result.parsedData?.favouritePosts.data ?? [];
   }
 
-  // 4. Создание поста
   Future<Fragment$PostFields> createPost(Input$CreatePostRequest input) async {
     final result = await _client.mutate(
       MutationOptions(
@@ -67,10 +78,17 @@ class PostsRepository {
     return result.parsedData!.postCreate;
   }
 
-  // 5. Переключение лайка
-  Future<void> toggleLike(String id, bool isCurrentlyLiked) async {
+  Future<void> toggleLike(
+    String id,
+    bool wasLiked, {
+    Fragment$PostFields? post,
+  }) async {
+    _likeChangeController.add(
+      PostLikeChanged(postId: id, isLiked: !wasLiked, post: post),
+    );
+
     final options = MutationOptions(
-      document: isCurrentlyLiked
+      document: wasLiked
           ? documentNodeMutationUnlikePost
           : documentNodeMutationLikePost,
       variables: Variables$Mutation$LikePost(
@@ -79,6 +97,11 @@ class PostsRepository {
     );
 
     final result = await _client.mutate(options);
-    if (result.hasException) throw result.exception!;
+    if (result.hasException) {
+      _likeChangeController.add(
+        PostLikeChanged(postId: id, isLiked: wasLiked, post: post),
+      );
+      throw result.exception!;
+    }
   }
 }
