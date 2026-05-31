@@ -10,6 +10,10 @@ class S3Repository {
 
   Future<String> uploadImage(File file, String category) async {
     final fileName = file.path.split('/').last;
+    final extension = fileName.split('.').last.toLowerCase();
+    final contentType = extension == 'jpg' || extension == 'jpeg'
+        ? 'image/jpeg'
+        : 'image/$extension';
 
     final token = await _storage.read(key: 'auth_token');
     final response = await _dio.get(
@@ -23,7 +27,10 @@ class S3Repository {
     await _dio.put(
       signedUrl,
       data: file.openRead(),
-      options: Options(headers: {'Content-Length': file.lengthSync()}),
+      options: Options(
+        contentType: contentType,
+        headers: {'Content-Length': file.lengthSync()},
+      ),
     );
     final cleanUrl = signedUrl.split('?').first;
     return cleanUrl;

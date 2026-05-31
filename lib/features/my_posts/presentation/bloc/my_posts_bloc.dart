@@ -15,6 +15,7 @@ class MyPostsBloc extends Bloc<MyPostsEvent, MyPostsState> {
   MyPostsBloc(this._postsRepository) : super(MyPostsInitial()) {
     on<MyPostsLoadRequested>(_onLoadRequested);
     on<MyPostToggled>(_onPostToggled);
+    on<MyPostDeleteRequested>(_onDeleteRequested);
 
     _likeSubscription = _postsRepository.onLikeChanged.listen((event) {
       add(MyPostToggled(postId: event.postId, isLiked: event.isLiked));
@@ -63,6 +64,29 @@ class MyPostsBloc extends Bloc<MyPostsEvent, MyPostsState> {
         return post;
       }).toList();
       emit(MyPostsLoadSuccess(updatedPosts));
+    }
+  }
+
+  Future<void> _onDeleteRequested(
+    MyPostDeleteRequested event,
+    Emitter<MyPostsState> emit,
+  ) async {
+    final currentState = state;
+    if (currentState is MyPostsLoadSuccess) {
+      try {
+        // Optimistically remove from UI
+        final updatedPosts = currentState.posts
+            .where((post) => post.id != event.postId)
+            .toList();
+        emit(MyPostsLoadSuccess(updatedPosts));
+
+        await _postsRepository.deletePost(event.postId);
+      } catch (e) {
+        // If failed, we might want to reload or show an error, 
+        // but for simplicity we'll just keep the current state 
+        // (the optimistic update is already emitted, maybe better to revert if failed)
+        add(MyPostsLoadRequested(isRefresh: true));
+      }
     }
   }
 

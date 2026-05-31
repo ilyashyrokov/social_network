@@ -13,3 +13,8 @@ class MyPostToggled extends MyPostsEvent {
 
   MyPostToggled({required this.postId, required this.isLiked});
 }
+
+class MyPostDeleteRequested extends MyPostsEvent {
+  final String postId;
+  MyPostDeleteRequested(this.postId);
+}
