@@ -71,3 +71,10 @@ mutation UnlikePost($input: PostIdRequest!) {
     likesCount
   }
 }
+
+mutation DeletePost($input: PostIdRequest!) {
+  postDelete(input: $input) {
+    id
+    ok
+  }
+}

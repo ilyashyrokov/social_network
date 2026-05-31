@@ -104,4 +104,16 @@ class PostsRepository {
       throw result.exception!;
     }
   }
+
+  Future<void> deletePost(String id) async {
+    final result = await _client.mutate(
+      MutationOptions(
+        document: documentNodeMutationDeletePost,
+        variables: Variables$Mutation$DeletePost(
+          input: Input$PostIdRequest(id: id),
+        ).toJson(),
+      ),
+    );
+    if (result.hasException) throw result.exception!;
+  }
 }

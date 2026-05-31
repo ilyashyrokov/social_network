@@ -3650,3 +3650,410 @@ class _CopyWithStubImpl$Mutation$UnlikePost$postUnlike<TRes>
   call({String? id, bool? isLiked, double? likesCount, String? $__typename}) =>
       _res;
 }
+
+class Variables$Mutation$DeletePost {
+  factory Variables$Mutation$DeletePost({required Input$PostIdRequest input}) =>
+      Variables$Mutation$DeletePost._({r'input': input});
+
+  Variables$Mutation$DeletePost._(this._$data);
+
+  factory Variables$Mutation$DeletePost.fromJson(Map<String, dynamic> data) {
+    final result$data = <String, dynamic>{};
+    final l$input = data['input'];
+    result$data['input'] = Input$PostIdRequest.fromJson(
+      (l$input as Map<String, dynamic>),
+    );
+    return Variables$Mutation$DeletePost._(result$data);
+  }
+
+  Map<String, dynamic> _$data;
+
+  Input$PostIdRequest get input => (_$data['input'] as Input$PostIdRequest);
+
+  Map<String, dynamic> toJson() {
+    final result$data = <String, dynamic>{};
+    final l$input = input;
+    result$data['input'] = l$input.toJson();
+    return result$data;
+  }
+
+  CopyWith$Variables$Mutation$DeletePost<Variables$Mutation$DeletePost>
+  get copyWith => CopyWith$Variables$Mutation$DeletePost(this, (i) => i);
+
+  @override
+  bool operator ==(Object other) {
+    if (identical(this, other)) {
+      return true;
+    }
+    if (other is! Variables$Mutation$DeletePost ||
+        runtimeType != other.runtimeType) {
+      return false;
+    }
+    final l$input = input;
+    final lOther$input = other.input;
+    if (l$input != lOther$input) {
+      return false;
+    }
+    return true;
+  }
+
+  @override
+  int get hashCode {
+    final l$input = input;
+    return Object.hashAll([l$input]);
+  }
+}
+
+abstract class CopyWith$Variables$Mutation$DeletePost<TRes> {
+  factory CopyWith$Variables$Mutation$DeletePost(
+    Variables$Mutation$DeletePost instance,
+    TRes Function(Variables$Mutation$DeletePost) then,
+  ) = _CopyWithImpl$Variables$Mutation$DeletePost;
+
+  factory CopyWith$Variables$Mutation$DeletePost.stub(TRes res) =
+      _CopyWithStubImpl$Variables$Mutation$DeletePost;
+
+  TRes call({Input$PostIdRequest? input});
+}
+
+class _CopyWithImpl$Variables$Mutation$DeletePost<TRes>
+    implements CopyWith$Variables$Mutation$DeletePost<TRes> {
+  _CopyWithImpl$Variables$Mutation$DeletePost(this._instance, this._then);
+
+  final Variables$Mutation$DeletePost _instance;
+
+  final TRes Function(Variables$Mutation$DeletePost) _then;
+
+  static const _undefined = <dynamic, dynamic>{};
+
+  TRes call({Object? input = _undefined}) => _then(
+    Variables$Mutation$DeletePost._({
+      ..._instance._$data,
+      if (input != _undefined && input != null)
+        'input': (input as Input$PostIdRequest),
+    }),
+  );
+}
+
+class _CopyWithStubImpl$Variables$Mutation$DeletePost<TRes>
+    implements CopyWith$Variables$Mutation$DeletePost<TRes> {
+  _CopyWithStubImpl$Variables$Mutation$DeletePost(this._res);
+
+  TRes _res;
+
+  call({Input$PostIdRequest? input}) => _res;
+}
+
+class Mutation$DeletePost {
+  Mutation$DeletePost({
+    required this.postDelete,
+    this.$__typename = 'Mutation',
+  });
+
+  factory Mutation$DeletePost.fromJson(Map<String, dynamic> json) {
+    final l$postDelete = json['postDelete'];
+    final l$$__typename = json['__typename'];
+    return Mutation$DeletePost(
+      postDelete: Mutation$DeletePost$postDelete.fromJson(
+        (l$postDelete as Map<String, dynamic>),
+      ),
+      $__typename: (l$$__typename as String),
+    );
+  }
+
+  final Mutation$DeletePost$postDelete postDelete;
+
+  final String $__typename;
+
+  Map<String, dynamic> toJson() {
+    final _resultData = <String, dynamic>{};
+    final l$postDelete = postDelete;
+    _resultData['postDelete'] = l$postDelete.toJson();
+    final l$$__typename = $__typename;
+    _resultData['__typename'] = l$$__typename;
+    return _resultData;
+  }
+
+  @override
+  int get hashCode {
+    final l$postDelete = postDelete;
+    final l$$__typename = $__typename;
+    return Object.hashAll([l$postDelete, l$$__typename]);
+  }
+
+  @override
+  bool operator ==(Object other) {
+    if (identical(this, other)) {
+      return true;
+    }
+    if (other is! Mutation$DeletePost || runtimeType != other.runtimeType) {
+      return false;
+    }
+    final l$postDelete = postDelete;
+    final lOther$postDelete = other.postDelete;
+    if (l$postDelete != lOther$postDelete) {
+      return false;
+    }
+    final l$$__typename = $__typename;
+    final lOther$$__typename = other.$__typename;
+    if (l$$__typename != lOther$$__typename) {
+      return false;
+    }
+    return true;
+  }
+}
+
+extension UtilityExtension$Mutation$DeletePost on Mutation$DeletePost {
+  CopyWith$Mutation$DeletePost<Mutation$DeletePost> get copyWith =>
+      CopyWith$Mutation$DeletePost(this, (i) => i);
+}
+
+abstract class CopyWith$Mutation$DeletePost<TRes> {
+  factory CopyWith$Mutation$DeletePost(
+    Mutation$DeletePost instance,
+    TRes Function(Mutation$DeletePost) then,
+  ) = _CopyWithImpl$Mutation$DeletePost;
+
+  factory CopyWith$Mutation$DeletePost.stub(TRes res) =
+      _CopyWithStubImpl$Mutation$DeletePost;
+
+  TRes call({Mutation$DeletePost$postDelete? postDelete, String? $__typename});
+  CopyWith$Mutation$DeletePost$postDelete<TRes> get postDelete;
+}
+
+class _CopyWithImpl$Mutation$DeletePost<TRes>
+    implements CopyWith$Mutation$DeletePost<TRes> {
+  _CopyWithImpl$Mutation$DeletePost(this._instance, this._then);
+
+  final Mutation$DeletePost _instance;
+
+  final TRes Function(Mutation$DeletePost) _then;
+
+  static const _undefined = <dynamic, dynamic>{};
+
+  TRes call({
+    Object? postDelete = _undefined,
+    Object? $__typename = _undefined,
+  }) => _then(
+    Mutation$DeletePost(
+      postDelete: postDelete == _undefined || postDelete == null
+          ? _instance.postDelete
+          : (postDelete as Mutation$DeletePost$postDelete),
+      $__typename: $__typename == _undefined || $__typename == null
+          ? _instance.$__typename
+          : ($__typename as String),
+    ),
+  );
+
+  CopyWith$Mutation$DeletePost$postDelete<TRes> get postDelete {
+    final local$postDelete = _instance.postDelete;
+    return CopyWith$Mutation$DeletePost$postDelete(
+      local$postDelete,
+      (e) => call(postDelete: e),
+    );
+  }
+}
+
+class _CopyWithStubImpl$Mutation$DeletePost<TRes>
+    implements CopyWith$Mutation$DeletePost<TRes> {
+  _CopyWithStubImpl$Mutation$DeletePost(this._res);
+
+  TRes _res;
+
+  call({Mutation$DeletePost$postDelete? postDelete, String? $__typename}) =>
+      _res;
+
+  CopyWith$Mutation$DeletePost$postDelete<TRes> get postDelete =>
+      CopyWith$Mutation$DeletePost$postDelete.stub(_res);
+}
+
+const documentNodeMutationDeletePost = DocumentNode(
+  definitions: [
+    OperationDefinitionNode(
+      type: OperationType.mutation,
+      name: NameNode(value: 'DeletePost'),
+      variableDefinitions: [
+        VariableDefinitionNode(
+          variable: VariableNode(name: NameNode(value: 'input')),
+          type: NamedTypeNode(
+            name: NameNode(value: 'PostIdRequest'),
+            isNonNull: true,
+          ),
+          defaultValue: DefaultValueNode(value: null),
+          directives: [],
+        ),
+      ],
+      directives: [],
+      selectionSet: SelectionSetNode(
+        selections: [
+          FieldNode(
+            name: NameNode(value: 'postDelete'),
+            alias: null,
+            arguments: [
+              ArgumentNode(
+                name: NameNode(value: 'input'),
+                value: VariableNode(name: NameNode(value: 'input')),
+              ),
+            ],
+            directives: [],
+            selectionSet: SelectionSetNode(
+              selections: [
+                FieldNode(
+                  name: NameNode(value: 'id'),
+                  alias: null,
+                  arguments: [],
+                  directives: [],
+                  selectionSet: null,
+                ),
+                FieldNode(
+                  name: NameNode(value: 'ok'),
+                  alias: null,
+                  arguments: [],
+                  directives: [],
+                  selectionSet: null,
+                ),
+                FieldNode(
+                  name: NameNode(value: '__typename'),
+                  alias: null,
+                  arguments: [],
+                  directives: [],
+                  selectionSet: null,
+                ),
+              ],
+            ),
+          ),
+          FieldNode(
+            name: NameNode(value: '__typename'),
+            alias: null,
+            arguments: [],
+            directives: [],
+            selectionSet: null,
+          ),
+        ],
+      ),
+    ),
+  ],
+);
+
+class Mutation$DeletePost$postDelete {
+  Mutation$DeletePost$postDelete({
+    required this.id,
+    required this.ok,
+    this.$__typename = 'DeletePostResponse',
+  });
+
+  factory Mutation$DeletePost$postDelete.fromJson(Map<String, dynamic> json) {
+    final l$id = json['id'];
+    final l$ok = json['ok'];
+    final l$$__typename = json['__typename'];
+    return Mutation$DeletePost$postDelete(
+      id: (l$id as String),
+      ok: (l$ok as bool),
+      $__typename: (l$$__typename as String),
+    );
+  }
+
+  final String id;
+
+  final bool ok;
+
+  final String $__typename;
+
+  Map<String, dynamic> toJson() {
+    final _resultData = <String, dynamic>{};
+    final l$id = id;
+    _resultData['id'] = l$id;
+    final l$ok = ok;
+    _resultData['ok'] = l$ok;
+    final l$$__typename = $__typename;
+    _resultData['__typename'] = l$$__typename;
+    return _resultData;
+  }
+
+  @override
+  int get hashCode {
+    final l$id = id;
+    final l$ok = ok;
+    final l$$__typename = $__typename;
+    return Object.hashAll([l$id, l$ok, l$$__typename]);
+  }
+
+  @override
+  bool operator ==(Object other) {
+    if (identical(this, other)) {
+      return true;
+    }
+    if (other is! Mutation$DeletePost$postDelete ||
+        runtimeType != other.runtimeType) {
+      return false;
+    }
+    final l$id = id;
+    final lOther$id = other.id;
+    if (l$id != lOther$id) {
+      return false;
+    }
+    final l$ok = ok;
+    final lOther$ok = other.ok;
+    if (l$ok != lOther$ok) {
+      return false;
+    }
+    final l$$__typename = $__typename;
+    final lOther$$__typename = other.$__typename;
+    if (l$$__typename != lOther$$__typename) {
+      return false;
+    }
+    return true;
+  }
+}
+
+extension UtilityExtension$Mutation$DeletePost$postDelete
+    on Mutation$DeletePost$postDelete {
+  CopyWith$Mutation$DeletePost$postDelete<Mutation$DeletePost$postDelete>
+  get copyWith => CopyWith$Mutation$DeletePost$postDelete(this, (i) => i);
+}
+
+abstract class CopyWith$Mutation$DeletePost$postDelete<TRes> {
+  factory CopyWith$Mutation$DeletePost$postDelete(
+    Mutation$DeletePost$postDelete instance,
+    TRes Function(Mutation$DeletePost$postDelete) then,
+  ) = _CopyWithImpl$Mutation$DeletePost$postDelete;
+
+  factory CopyWith$Mutation$DeletePost$postDelete.stub(TRes res) =
+      _CopyWithStubImpl$Mutation$DeletePost$postDelete;
+
+  TRes call({String? id, bool? ok, String? $__typename});
+}
+
+class _CopyWithImpl$Mutation$DeletePost$postDelete<TRes>
+    implements CopyWith$Mutation$DeletePost$postDelete<TRes> {
+  _CopyWithImpl$Mutation$DeletePost$postDelete(this._instance, this._then);
+
+  final Mutation$DeletePost$postDelete _instance;
+
+  final TRes Function(Mutation$DeletePost$postDelete) _then;
+
+  static const _undefined = <dynamic, dynamic>{};
+
+  TRes call({
+    Object? id = _undefined,
+    Object? ok = _undefined,
+    Object? $__typename = _undefined,
+  }) => _then(
+    Mutation$DeletePost$postDelete(
+      id: id == _undefined || id == null ? _instance.id : (id as String),
+      ok: ok == _undefined || ok == null ? _instance.ok : (ok as bool),
+      $__typename: $__typename == _undefined || $__typename == null
+          ? _instance.$__typename
+          : ($__typename as String),
+    ),
+  );
+}
+
+class _CopyWithStubImpl$Mutation$DeletePost$postDelete<TRes>
+    implements CopyWith$Mutation$DeletePost$postDelete<TRes> {
+  _CopyWithStubImpl$Mutation$DeletePost$postDelete(this._res);
+
+  TRes _res;
+
+  call({String? id, bool? ok, String? $__typename}) => _res;
+}
