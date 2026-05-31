@@ -4,6 +4,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:social_network/core/data/repositories/posts_repository.dart';
 import 'package:social_network/core/theme/app_theme_colors.dart';
 import 'package:social_network/core/ui/post/post_widget.dart';
+import 'package:social_network/core/utils/date_utils.dart';
 import 'package:social_network/features/main/presentation/bloc/posts_bloc.dart';
 import 'package:social_network/features/main/presentation/widgets/tab_button.dart';
 import 'package:social_network/graphql/schema.graphql.dart';
@@ -136,7 +137,7 @@ class _MainViewState extends State<MainView> {
                           id: post.id,
                           title: post.title,
                           description: post.description,
-                          date: post.createdAt,
+                          date: AppDateUtils.formatDate(post.createdAt),
                           postPictureUrl: post.mediaUrl,
                           avatarPictureUrl: post.author.avatarUrl,
                           authorName: post.author.firstName ?? '',
