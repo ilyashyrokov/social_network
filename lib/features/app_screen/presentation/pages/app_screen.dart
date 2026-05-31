@@ -44,12 +44,11 @@ class _AppScreenState extends State<AppScreen> {
           lastName = state.user?.lastName;
         }
 
-        final String appBarLabel =
-            _currentIndex == 0
-                ? (username != null && username.isNotEmpty
-                    ? "Hello '$username'!"
-                    : "Hello!")
-                : _titles[_currentIndex];
+        final String appBarLabel = _currentIndex == 0
+            ? (username != null && username.isNotEmpty
+                  ? "Hello $username!"
+                  : "Hello!")
+            : _titles[_currentIndex];
 
         return Scaffold(
           drawer: AppDrawer(
