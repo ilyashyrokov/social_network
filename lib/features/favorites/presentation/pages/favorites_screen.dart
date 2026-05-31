@@ -4,6 +4,7 @@ import 'package:social_network/core/data/repositories/posts_repository.dart';
 import 'package:social_network/core/theme/app_theme_colors.dart';
 import 'package:social_network/core/ui/empty_screen_widget/empty_screen_widget.dart';
 import 'package:social_network/core/ui/post/post_widget.dart';
+import 'package:social_network/core/utils/date_utils.dart';
 import 'package:social_network/features/favorites/presentation/bloc/favourite_posts_bloc.dart';
 
 class FavoritesScreen extends StatefulWidget {
@@ -44,7 +45,7 @@ class _FavoritesScreenState extends State<FavoritesScreen> {
                     id: post.id,
                     title: post.title,
                     description: post.description,
-                    date: post.createdAt,
+                    date: AppDateUtils.formatDate(post.createdAt),
                     postPictureUrl: post.mediaUrl,
                     avatarPictureUrl: post.author.avatarUrl,
                     authorName: post.author.firstName ?? 'Undefined',
@@ -52,8 +53,6 @@ class _FavoritesScreenState extends State<FavoritesScreen> {
                     likesCount: post.likesCount.toInt(),
                     isLiked: post.isLiked,
                     onLikeTap: (wasLiked) {
-                      // Вызываем репозиторий. Он обновит Stream,
-                      // на который подписан FavouritePostsBloc.
                       context.read<PostsRepository>().toggleLike(
                         post.id,
                         wasLiked,

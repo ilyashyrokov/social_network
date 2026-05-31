@@ -7,6 +7,7 @@ import 'package:social_network/core/theme/app_theme_colors.dart';
 import 'package:social_network/core/ui/buttons/icon_buttons/round_icon_buttons/round_icon_button.dart';
 import 'package:social_network/core/ui/empty_screen_widget/empty_screen_widget.dart';
 import 'package:social_network/core/ui/post/post_widget.dart';
+import 'package:social_network/core/utils/date_utils.dart';
 import 'package:social_network/features/my_posts/presentation/bloc/my_posts_bloc.dart';
 import 'package:social_network/features/my_posts/presentation/utils/swipe_to_delete.dart';
 
@@ -44,14 +45,14 @@ class MyPostsScreen extends StatelessWidget {
                     key: ValueKey(post.id),
                     onDelete: () {
                       context.read<MyPostsBloc>().add(
-                            MyPostDeleteRequested(post.id),
-                          );
+                        MyPostDeleteRequested(post.id),
+                      );
                     },
                     child: PostWidget(
                       id: post.id,
                       title: post.title,
                       description: post.description,
-                      date: post.createdAt,
+                      date: AppDateUtils.formatDate(post.createdAt),
                       postPictureUrl: post.mediaUrl,
                       avatarPictureUrl: post.author.avatarUrl,
                       authorName: post.author.firstName ?? 'Undefined',
@@ -60,10 +61,10 @@ class MyPostsScreen extends StatelessWidget {
                       isLiked: post.isLiked,
                       onLikeTap: (wasLiked) {
                         context.read<PostsRepository>().toggleLike(
-                              post.id,
-                              wasLiked,
-                              post: post,
-                            );
+                          post.id,
+                          wasLiked,
+                          post: post,
+                        );
                       },
                     ),
                   );
@@ -87,8 +88,8 @@ class MyPostsScreen extends StatelessWidget {
               final success = await context.router.push(const AddPostRoute());
               if (success == true && context.mounted) {
                 context.read<MyPostsBloc>().add(
-                      MyPostsLoadRequested(isRefresh: true),
-                    );
+                  MyPostsLoadRequested(isRefresh: true),
+                );
               }
             },
             iconPath: 'assets/icons/add.svg',

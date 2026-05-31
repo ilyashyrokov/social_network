@@ -16,6 +16,7 @@ class AppRouter extends RootStackRouter {
     AutoRoute(page: LoginRoute.page),
     AutoRoute(page: AddPostRoute.page),
     AutoRoute(page: RegistrationRoute.page),
+    AutoRoute(page: ExpandedPostRoute.page),
     AutoRoute(page: CongratulationsRoute.page),
     AutoRoute(page: ProfileRoute.page, guards: [AuthGuard(authRepository)]),
     AutoRoute(page: AppRoute.page, guards: [AuthGuard(authRepository)]),

@@ -1,4 +1,7 @@
+import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
+import 'package:social_network/core/data/posts.graphql.dart';
+import 'package:social_network/core/router/auto_router_config.gr.dart';
 import 'package:social_network/core/theme/app_text_styles.dart';
 import 'package:social_network/core/theme/app_theme_colors.dart';
 import 'package:social_network/core/ui/avatar/app_avatar.dart';
@@ -16,6 +19,7 @@ class PostWidget extends StatefulWidget {
   final int likesCount;
   final bool isLiked;
   final Function(bool isCurrentlyLiked)? onLikeTap;
+  final Fragment$PostFields? post;
 
   const PostWidget({
     super.key,
@@ -30,6 +34,7 @@ class PostWidget extends StatefulWidget {
     required this.isLiked,
     this.authorSurname,
     this.onLikeTap,
+    this.post,
   });
 
   @override
@@ -77,91 +82,111 @@ class _PostWidgetState extends State<PostWidget> {
     final colors = context.colors;
     final String authorDisplayName =
         (widget.authorSurname != null && widget.authorSurname!.isNotEmpty)
-        ? '${widget.authorName} ${widget.authorSurname![0]}.'
-        : widget.authorName;
+            ? '${widget.authorName} ${widget.authorSurname![0]}.'
+            : widget.authorName;
 
-    return Container(
-      color: colors.bgSecondary,
-      padding: const EdgeInsets.fromLTRB(24, 20, 24, 32),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            children: [
-              Text(
-                widget.title,
-                style: AppTextStyles.body2.copyWith(color: colors.textPrimary),
-              ),
-              Text(
-                widget.date,
-                style: AppTextStyles.body6.copyWith(
-                  color: colors.textSecondary,
-                ),
-              ),
-            ],
+    return GestureDetector(
+      onTap: () {
+        context.router.navigate(
+          ExpandedPostRoute(
+            id: widget.id,
+            title: widget.title,
+            description: widget.description,
+            date: widget.date,
+            postPictureUrl: widget.postPictureUrl,
+            avatarPictureUrl: widget.avatarPictureUrl,
+            authorDisplayName: authorDisplayName,
+            likesCount: likesCount,
+            isLiked: isLiked,
+            post: widget.post,
           ),
-          const SizedBox(height: 12),
-          ClipRRect(
-            borderRadius: BorderRadius.circular(17),
-            child: Image.network(
-              widget.postPictureUrl,
-              height: 226,
-              width: double.infinity,
-              fit: BoxFit.cover,
-              errorBuilder: (context, error, stackTrace) => Image.asset(
-                'assets/images/error.png',
+        );
+      },
+      child: Container(
+        color: colors.bgSecondary,
+        padding: const EdgeInsets.fromLTRB(24, 20, 24, 32),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                Text(
+                  widget.title,
+                  style: AppTextStyles.body2.copyWith(
+                    color: colors.textPrimary,
+                  ),
+                ),
+                Text(
+                  widget.date,
+                  style: AppTextStyles.body6.copyWith(
+                    color: colors.textSecondary,
+                  ),
+                ),
+              ],
+            ),
+            const SizedBox(height: 12),
+            ClipRRect(
+              borderRadius: BorderRadius.circular(17),
+              child: Image.network(
+                widget.postPictureUrl,
                 height: 226,
                 width: double.infinity,
                 fit: BoxFit.cover,
+                errorBuilder: (context, error, stackTrace) => Image.asset(
+                  'assets/images/error.png',
+                  height: 226,
+                  width: double.infinity,
+                  fit: BoxFit.cover,
+                ),
               ),
             ),
-          ),
-          const SizedBox(height: 20),
-          Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            children: [
-              Row(
-                children: [
-                  AppAvatar(avatarUrl: widget.avatarPictureUrl, size: 24),
-                  const SizedBox(width: 8),
-                  Text(
-                    authorDisplayName,
-                    style: AppTextStyles.body6.copyWith(
-                      color: colors.textSecondary,
+            const SizedBox(height: 20),
+            Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                Row(
+                  children: [
+                    AppAvatar(avatarUrl: widget.avatarPictureUrl, size: 24),
+                    const SizedBox(width: 8),
+                    Text(
+                      authorDisplayName,
+                      style: AppTextStyles.body6.copyWith(
+                        color: colors.textSecondary,
+                      ),
                     ),
-                  ),
-                ],
-              ),
-              Row(
-                children: [
-                  AppIconButton(
-                    onPressed: toggleLike,
-                    iconPath: 'assets/icons/Union.svg',
-                    size: 20,
-                    color: isLiked ? colors.iconAccent : colors.iconSecondary,
-                    pressedColor: colors.iconAccent,
-                  ),
-                  const SizedBox(width: 8),
-                  Text(
-                    likesCount.toString(),
-                    style: AppTextStyles.body6.copyWith(
-                      color: colors.iconSecondary,
+                  ],
+                ),
+                Row(
+                  children: [
+                    AppIconButton(
+                      onPressed: toggleLike,
+                      iconPath: 'assets/icons/Union.svg',
+                      size: 20,
+                      color: isLiked ? colors.iconAccent : colors.iconSecondary,
+                      pressedColor: colors.iconAccent,
                     ),
-                  ),
-                  const SizedBox(width: 16),
-                  AppIconButton(
-                    onPressed: () {},
-                    iconPath: 'assets/icons/share.svg',
-                    size: 20,
-                    color: colors.iconPrimary,
-                    pressedColor: colors.iconAccent,
-                  ),
-                ],
-              ),
-            ],
-          ),
-        ],
+                    const SizedBox(width: 8),
+                    Text(
+                      likesCount.toString(),
+                      style: AppTextStyles.body6.copyWith(
+                        color: colors.iconSecondary,
+                      ),
+                    ),
+                    const SizedBox(width: 16),
+                    AppIconButton(
+                      onPressed: () {},
+                      iconPath: 'assets/icons/share.svg',
+                      size: 20,
+                      color: colors.iconPrimary,
+                      pressedColor: colors.iconAccent,
+                    ),
+                  ],
+                ),
+              ],
+            ),
+          ],
+        ),
       ),
     );
   }
