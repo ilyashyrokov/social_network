@@ -148,6 +148,7 @@ class _MainViewState extends State<MainView> {
                               PostLikeToggled(
                                 postId: post.id,
                                 wasLiked: wasLiked,
+                                post: post,
                               ),
                             );
                           },

@@ -12,6 +12,7 @@ class PostsFetchRequested extends PostsEvent {
 class PostLikeToggled extends PostsEvent {
   final String postId;
   final bool wasLiked;
+  final Fragment$PostFields? post;
 
-  PostLikeToggled({required this.postId, required this.wasLiked});
+  PostLikeToggled({required this.postId, required this.wasLiked, this.post});
 }
