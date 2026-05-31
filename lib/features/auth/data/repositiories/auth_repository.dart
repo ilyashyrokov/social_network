@@ -74,7 +74,18 @@ class AuthRepository {
       ),
     );
 
-    if (result.hasException) return null;
+    if (result.hasException) {
+      final isAuthError = result.exception?.graphqlErrors.any(
+        (e) => e.extensions?['code'] == 'UNAUTHENTICATED' || e.message.contains('token'),
+      ) ?? false;
+      
+      if (isAuthError) {
+        await logout(); // Сразу удаляем плохой токен
+        return null;
+      }
+      // Если это ошибка сети, а не авторизации, лучше вернуть null или пробросить ошибку
+      return null;
+    }
 
     return result.parsedData?.userMe;
   }

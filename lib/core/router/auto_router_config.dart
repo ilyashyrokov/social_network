@@ -12,15 +12,12 @@ class AppRouter extends RootStackRouter {
 
   @override
   List<AutoRoute> get routes => [
-    AutoRoute(page: Onboardingscreen.page),
+    AutoRoute(page: Onboardingscreen.page, initial: true),
     AutoRoute(page: LoginRoute.page),
     AutoRoute(page: AddPostRoute.page),
     AutoRoute(page: RegistrationRoute.page),
+    AutoRoute(page: CongratulationsRoute.page),
     AutoRoute(page: ProfileRoute.page, guards: [AuthGuard(authRepository)]),
-    AutoRoute(
-      page: AppRoute.page,
-      initial: true,
-      guards: [AuthGuard(authRepository)],
-    ),
+    AutoRoute(page: AppRoute.page, guards: [AuthGuard(authRepository)]),
   ];
 }

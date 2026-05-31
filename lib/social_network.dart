@@ -4,6 +4,7 @@ import 'package:social_network/core/data/repositories/posts_repository.dart';
 import 'package:social_network/core/data/repositories/s3_repository.dart';
 import 'package:social_network/core/network/graphql_client.dart';
 import 'package:social_network/core/router/auto_router_config.dart';
+import 'package:social_network/core/router/auto_router_config.gr.dart';
 import 'package:social_network/core/theme/app_theme.dart';
 import 'package:social_network/core/theme/bloc/theme_state.dart';
 import 'package:social_network/features/auth/data/repositiories/auth_repository.dart';
@@ -14,7 +15,8 @@ import 'package:social_network/features/profile/presentation/bloc/profile_bloc.d
 import 'core/theme/bloc/theme_bloc.dart';
 
 class SocialNetwork extends StatefulWidget {
-  const SocialNetwork({super.key});
+  final ThemeMode initialThemeMode;
+  const SocialNetwork({super.key, required this.initialThemeMode});
 
   @override
   State<SocialNetwork> createState() => _SocialNetworkState();
@@ -55,19 +57,37 @@ class _SocialNetworkState extends State<SocialNetwork> {
           BlocProvider(
             create: (context) => ProfileBloc(_profileRepository, _s3Repository),
           ),
-          BlocProvider(create: (context) => ThemeBloc()),
+          BlocProvider(
+            create: (context) => ThemeBloc(widget.initialThemeMode),
+          ),
         ],
-        child: BlocBuilder<ThemeBloc, ThemeState>(
-          builder: (context, state) {
-            return MaterialApp.router(
-              debugShowCheckedModeBanner: false,
-              routerConfig: _appRouter.config(),
-              title: 'Social Network',
-              theme: AppTheme.light,
-              darkTheme: AppTheme.dark,
-              themeMode: state.themeMode,
-            );
+        child: BlocListener<AuthBloc, AuthState>(
+          listener: (context, state) {
+            final currentRoute = _appRouter.current.name;
+            if (state is AuthAuthenticated) {
+              if (currentRoute == RegistrationRoute.name ||
+                  currentRoute == CongratulationsRoute.name) {
+                return;
+              }
+              _appRouter.replaceAll([const AppRoute()]);
+            } else if (state is AuthUnauthenticated) {
+              if (currentRoute != Onboardingscreen.name) {
+                _appRouter.replaceAll([const LoginRoute()]);
+              }
+            }
           },
+          child: BlocBuilder<ThemeBloc, ThemeState>(
+            builder: (context, state) {
+              return MaterialApp.router(
+                debugShowCheckedModeBanner: false,
+                routerConfig: _appRouter.config(),
+                title: 'Social Network',
+                theme: AppTheme.light,
+                darkTheme: AppTheme.dark,
+                themeMode: state.themeMode,
+              );
+            },
+          ),
         ),
       ),
     );

@@ -5,6 +5,7 @@ import 'package:social_network/core/data/repositories/posts_repository.dart';
 import 'package:social_network/core/router/auto_router_config.gr.dart';
 import 'package:social_network/core/theme/app_theme_colors.dart';
 import 'package:social_network/core/ui/buttons/icon_buttons/round_icon_buttons/round_icon_button.dart';
+import 'package:social_network/core/ui/empty_screen_widget/empty_screen_widget.dart';
 import 'package:social_network/core/ui/post/post_widget.dart';
 import 'package:social_network/features/my_posts/presentation/bloc/my_posts_bloc.dart';
 
@@ -27,6 +28,13 @@ class MyPostsScreen extends StatelessWidget {
             }
 
             if (state is MyPostsLoadSuccess) {
+              if (state.posts.isEmpty) {
+                return const Center(
+                  child: EmptyScreenWidget(
+                    label: "You haven't posted any posts yet",
+                  ),
+                );
+              }
               return ListView.separated(
                 itemCount: state.posts.length,
                 itemBuilder: (context, index) {

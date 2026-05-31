@@ -6,6 +6,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:social_network/core/data/repositories/posts_repository.dart';
 import 'package:social_network/core/data/repositories/s3_repository.dart';
+import 'package:social_network/core/enums/app_input_type.dart';
 import 'package:social_network/core/theme/app_dimensions.dart';
 import 'package:social_network/core/theme/app_text_styles.dart';
 import 'package:social_network/core/theme/app_theme_colors.dart';
@@ -55,26 +56,26 @@ class _AddPostViewState extends State<AddPostView> {
 
   void _onPublish() {
     context.read<AddPostBloc>().add(
-          AddPostSubmitted(
-            title: _titleController.text,
-            description: _descriptionController.text,
-            image: _selectedImage,
-          ),
-        );
+      AddPostSubmitted(
+        title: _titleController.text,
+        description: _descriptionController.text,
+        image: _selectedImage,
+      ),
+    );
   }
 
   @override
   Widget build(BuildContext context) {
     final colors = context.colors;
-    
+
     return BlocListener<AddPostBloc, AddPostState>(
       listener: (context, state) {
         if (state is AddPostSuccess) {
           context.router.pop(true);
         } else if (state is AddPostFailure) {
-          ScaffoldMessenger.of(context).showSnackBar(
-            SnackBar(content: Text(state.message)),
-          );
+          ScaffoldMessenger.of(
+            context,
+          ).showSnackBar(SnackBar(content: Text(state.message)));
         }
       },
       child: Scaffold(
@@ -115,7 +116,9 @@ class _AddPostViewState extends State<AddPostView> {
                       decoration: BoxDecoration(
                         borderRadius: BorderRadius.circular(24),
                         border: Border.all(
-                          color: _selectedImage != null ? Colors.transparent : colors.borderDefault, 
+                          color: _selectedImage != null
+                              ? Colors.transparent
+                              : colors.borderDefault,
                           width: 1.5,
                         ),
                         color: colors.bgSecondary,
@@ -132,7 +135,10 @@ class _AddPostViewState extends State<AddPostView> {
                               children: [
                                 SvgPicture.asset(
                                   'assets/icons/cloud.svg',
-                                  colorFilter: ColorFilter.mode(colors.iconPrimary, BlendMode.srcIn),
+                                  colorFilter: ColorFilter.mode(
+                                    colors.iconPrimary,
+                                    BlendMode.srcIn,
+                                  ),
                                 ),
                                 const SizedBox(height: 8),
                                 Text(
@@ -152,25 +158,37 @@ class _AddPostViewState extends State<AddPostView> {
                     type: AppInputType.standard,
                     labelText: 'Title',
                     hintText: 'Enter title of post',
-                    onValidated: (isValid) => setState(() => _isTitleValid = isValid),
+                    showValidation: false,
+                    onValidated: (isValid) =>
+                        setState(() => _isTitleValid = isValid),
                   ),
                   const SizedBox(height: 20),
-                  AppInput(
-                    controller: _descriptionController,
-                    type: AppInputType.standard,
-                    labelText: 'Post',
-                    hintText: 'Enter your post',
-                    onValidated: (isValid) => setState(() => _isDescriptionValid = isValid),
+                  SingleChildScrollView(
+                    child: AppInput(
+                      controller: _descriptionController,
+                      type: AppInputType.standard,
+                      expandable: true,
+                      labelText: 'Post',
+                      hintText: 'Enter your post',
+                      showValidation: false,
+                      onValidated: (isValid) =>
+                          setState(() => _isDescriptionValid = isValid),
+                    ),
                   ),
                   const SizedBox(height: 52),
                   BlocBuilder<AddPostBloc, AddPostState>(
                     builder: (context, state) {
                       final isLoading = state is AddPostInProgress;
-                      final canPublish = _isTitleValid && _isDescriptionValid && _selectedImage != null;
-                      
+                      final canPublish =
+                          _isTitleValid &&
+                          _isDescriptionValid &&
+                          _selectedImage != null;
+
                       return LargeButton(
                         label: 'Publish',
-                        onPressed: (isLoading || !canPublish) ? null : _onPublish,
+                        onPressed: (isLoading || !canPublish)
+                            ? null
+                            : _onPublish,
                       );
                     },
                   ),

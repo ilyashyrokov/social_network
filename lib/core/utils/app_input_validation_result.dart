@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:social_network/core/ui/inputs/app_input.dart';
+import 'package:social_network/core/enums/app_input_type.dart';
 
 class AppInputValidationResult {
   final String? errorText;
@@ -35,8 +35,8 @@ class AppInputValidator {
       case AppInputType.password:
         if (required && value.isEmpty) {
           error = 'Enter your password';
-        } else if (value.isNotEmpty && value.length < 6) {
-          error = 'Password must be at least 6 characters';
+        } else if (value.isNotEmpty && value.length < 5) {
+          error = 'Password must be at least 5 characters';
         }
         break;
 
@@ -51,7 +51,7 @@ class AppInputValidator {
         break;
 
       case AppInputType.standard:
-      case AppInputType.name: // Добавлен пропущенный случай для name
+      case AppInputType.phone:
         if (required && value.isEmpty) {
           error = 'Value should not be empty';
         }

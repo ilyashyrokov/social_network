@@ -1,10 +1,11 @@
 import 'package:flutter/material.dart';
+import 'package:social_network/core/enums/app_input_type.dart';
 import 'package:social_network/core/theme/app_text_styles.dart';
 import 'package:social_network/core/theme/app_theme_colors.dart';
 import 'package:social_network/core/utils/app_input_suffix_button.dart';
 import 'package:social_network/core/utils/app_input_validation_result.dart';
 
-enum AppInputType { email, password, passwordConfirm, standard, name }
+part '../../utils/input_validate.dart';
 
 class AppInput extends StatefulWidget {
   final AppInputType type;
@@ -17,7 +18,9 @@ class AppInput extends StatefulWidget {
   final Function(String)? onSubmitted;
   final Function(bool)? onValidated;
   final bool autoValidate;
+  final bool showValidation;
   final bool required;
+  final bool expandable;
   final FocusNode? focusNode;
   final bool disabled;
   final bool readOnly;
@@ -42,6 +45,8 @@ class AppInput extends StatefulWidget {
     this.readOnly = false,
     this.onTap,
     this.width,
+    this.showValidation = true,
+    this.expandable = false,
   });
 
   @override
@@ -52,7 +57,7 @@ class _AppInputState extends State<AppInput> {
   late TextEditingController _controller;
   late FocusNode _focusNode;
   String? _errorText;
-  bool _isValid = false;
+  bool isValid = false;
   bool _isObscured = true;
   bool _wasTouched = false;
 
@@ -66,36 +71,22 @@ class _AppInputState extends State<AppInput> {
     _focusNode.addListener(_onFocusChange);
 
     WidgetsBinding.instance.addPostFrameCallback((_) {
-      _validate(showError: false);
+      inputValidate(showError: false);
     });
   }
 
-  void _validate({bool showError = true}) {
-    if (widget.disabled) return;
-
-    final result = AppInputValidator.validate(
-      type: widget.type,
-      value: _controller.text,
-      required: widget.required,
-      compareController: widget.compareController,
-    );
-
-    setState(() {
-      _isValid = result.isValid;
-      if (showError || _wasTouched) {
-        _errorText = result.errorText;
-      } else {
-        _errorText = null;
-      }
-    });
-
-    widget.onValidated?.call(result.isValid);
+  @override
+  void didUpdateWidget(covariant AppInput oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (oldWidget.showValidation != widget.showValidation) {
+      _validate(showError: false);
+    }
   }
 
   void _onFocusChange() {
     if (!_focusNode.hasFocus) {
       _wasTouched = true;
-      _validate();
+      validate();
     }
     setState(() {});
   }
@@ -117,13 +108,10 @@ class _AppInputState extends State<AppInput> {
 
     final bool isFilled = _controller.text.isNotEmpty;
 
-    // Поле считается успешно проверенным, если оно валидно и не пустое
-    final bool isCorrect = _isValid && isFilled;
+    final bool isCorrect = widget.showValidation && isValid && isFilled;
 
-    // Галочка показывается для всех валидных полей, КРОМЕ паролей (там уже есть глаз)
     final bool showSuccess = isCorrect && !isPassword;
 
-    // Цвет вводимого текста (содержимого)
     final Color mainTextColor;
     if (widget.disabled) {
       mainTextColor = colors.textDisabled;
@@ -135,7 +123,6 @@ class _AppInputState extends State<AppInput> {
       mainTextColor = colors.textPrimary;
     }
 
-    // Общий цвет состояния для лейбла, бордера и иконки
     final Color stateColor;
     if (widget.disabled) {
       stateColor = colors.textTertiary;
@@ -146,7 +133,7 @@ class _AppInputState extends State<AppInput> {
     } else if (_focusNode.hasFocus || isFilled) {
       stateColor = colors.textPrimary;
     } else {
-      stateColor = colors.textTertiary;
+      stateColor = colors.borderDisabled;
     }
 
     return SizedBox(
@@ -173,10 +160,10 @@ class _AppInputState extends State<AppInput> {
             style: AppTextStyles.body5.copyWith(color: mainTextColor),
             onChanged: (value) {
               widget.onChanged?.call(value);
-              // Валидируем всегда для обновления иконки успеха,
-              // но текст ошибки показываем сразу только для паролей
               _validate(showError: isPassword || _wasTouched);
             },
+            maxLines: widget.expandable ? null : 1,
+            minLines: widget.expandable ? 1 : null,
             onSubmitted: widget.onSubmitted,
             decoration: InputDecoration(
               hintText: widget.hintText ?? _getDefaultHint(),
@@ -231,17 +218,18 @@ class _AppInputState extends State<AppInput> {
     );
   }
 
-  TextInputType _getKeyboardType() {
+  String _getDefaultLabel() {
     switch (widget.type) {
       case AppInputType.email:
-        return TextInputType.emailAddress;
+        return 'E-mail';
       case AppInputType.password:
+        return 'Password';
+      case AppInputType.phone:
+        return 'Phone number';
       case AppInputType.passwordConfirm:
-        return TextInputType.text;
-      case AppInputType.name:
-        return TextInputType.name;
+        return 'Password again';
       case AppInputType.standard:
-        return TextInputType.text;
+        return '';
     }
   }
 
@@ -251,8 +239,8 @@ class _AppInputState extends State<AppInput> {
         return 'Enter your e-mail';
       case AppInputType.password:
         return 'Enter your password';
-      case AppInputType.name:
-        return 'Enter your name';
+      case AppInputType.phone:
+        return 'Enter your phone number';
       case AppInputType.passwordConfirm:
         return 'Enter your password again';
       case AppInputType.standard:
@@ -260,18 +248,16 @@ class _AppInputState extends State<AppInput> {
     }
   }
 
-  String _getDefaultLabel() {
+  TextInputType _getKeyboardType() {
     switch (widget.type) {
       case AppInputType.email:
-        return 'E-mail';
+        return TextInputType.emailAddress;
+      case AppInputType.phone:
+        return TextInputType.phone;
       case AppInputType.password:
-        return 'Password';
-      case AppInputType.name:
-        return 'Name';
       case AppInputType.passwordConfirm:
-        return 'Password again';
       case AppInputType.standard:
-        return '';
+        return TextInputType.text;
     }
   }
 }

@@ -10,6 +10,8 @@ import 'package:social_network/core/ui/buttons/text_buttons/app_text_button.dart
 import 'package:social_network/core/ui/inputs/app_input.dart';
 import 'package:social_network/features/auth/presentation/bloc/auth_bloc.dart';
 
+import '../../../../core/enums/app_input_type.dart';
+
 @RoutePage()
 class LoginScreen extends StatefulWidget {
   const LoginScreen({super.key});
@@ -47,9 +49,7 @@ class _LoginScreenState extends State<LoginScreen> {
 
     return BlocListener<AuthBloc, AuthState>(
       listener: (context, state) {
-        if (state is AuthAuthenticated) {
-          context.router.replaceAll([const AppRoute()]);
-        } else if (state is AuthFailure) {
+        if (state is AuthFailure) {
           ScaffoldMessenger.of(
             context,
           ).showSnackBar(SnackBar(content: Text(state.message)));

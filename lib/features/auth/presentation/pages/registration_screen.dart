@@ -1,6 +1,7 @@
 import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:social_network/core/enums/app_input_type.dart';
 import 'package:social_network/core/router/auto_router_config.gr.dart';
 import 'package:social_network/core/theme/app_dimensions.dart';
 import 'package:social_network/core/theme/app_text_styles.dart';
@@ -51,8 +52,8 @@ class _RegistrationScreenState extends State<RegistrationScreen> {
 
     return BlocListener<AuthBloc, AuthState>(
       listener: (context, state) {
-        if (state is AuthAuthenticated) {
-          context.router.replaceAll([const AppRoute()]);
+        if (state is AuthRegistered) {
+          context.router.replaceAll([const CongratulationsRoute()]);
         } else if (state is AuthFailure) {
           ScaffoldMessenger.of(
             context,

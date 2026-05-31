@@ -26,7 +26,6 @@ class AppInputSuffixIcon extends StatelessWidget {
 
     final List<Widget> icons = [];
 
-    // Иконка глаза для пароля (20x20)
     if (isPassword) {
       icons.add(
         GestureDetector(

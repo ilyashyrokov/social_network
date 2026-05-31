@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:social_network/core/data/repositories/posts_repository.dart';
 import 'package:social_network/core/theme/app_theme_colors.dart';
+import 'package:social_network/core/ui/empty_screen_widget/empty_screen_widget.dart';
 import 'package:social_network/core/ui/post/post_widget.dart';
 import 'package:social_network/features/favorites/presentation/bloc/favourite_posts_bloc.dart';
 
@@ -29,7 +30,9 @@ class _FavoritesScreenState extends State<FavoritesScreen> {
             if (state is FavouritePostsLoadSuccess) {
               if (state.posts.isEmpty) {
                 return const Center(
-                  child: Text('У вас пока нет избранных постов'),
+                  child: EmptyScreenWidget(
+                    label: "You haven't added anything to your favorites yet",
+                  ),
                 );
               }
               return ListView.separated(

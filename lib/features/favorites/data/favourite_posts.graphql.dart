@@ -1,4 +1,4 @@
-import '../../../../graphql/schema.graphql.dart';
+import '../../../graphql/schema.graphql.dart';
 import 'package:gql/ast.dart';
 
 class Variables$Query$FavouritePosts {

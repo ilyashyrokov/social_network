@@ -50,7 +50,6 @@ class _PostWidgetState extends State<PostWidget> {
   @override
   void didUpdateWidget(covariant PostWidget oldWidget) {
     super.didUpdateWidget(oldWidget);
-    // Это исправляет проблему, когда лайк обновился на другом экране
     if (oldWidget.isLiked != widget.isLiked ||
         oldWidget.likesCount != widget.likesCount) {
       setState(() {
@@ -111,7 +110,7 @@ class _PostWidgetState extends State<PostWidget> {
               width: double.infinity,
               fit: BoxFit.cover,
               errorBuilder: (context, error, stackTrace) => Image.asset(
-                'assets/images/onboardingImage.jpg',
+                'assets/images/error.png',
                 height: 226,
                 width: double.infinity,
                 fit: BoxFit.cover,

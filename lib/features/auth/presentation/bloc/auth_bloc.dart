@@ -1,6 +1,7 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
-import '../../data/repositiories/auth_repository.dart';
+
 import '../../data/auth_queries.graphql.graphql.dart';
+import '../../data/repositiories/auth_repository.dart';
 
 part 'auth_event.dart';
 part 'auth_state.dart';
@@ -12,8 +13,21 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
     on<AuthCheckStatusRequested>((event, emit) async {
       final token = await repository.getToken();
       if (token != null) {
-        final user = await repository.getCurrentUser();
-        emit(AuthAuthenticated(token, user: user));
+        try {
+          final user = await repository.getCurrentUser();
+          if (user != null) {
+            emit(AuthAuthenticated(token, user: user));
+          } else {
+            // Если токен есть, но пользователя получить не удалось (например, токен невалиден)
+            await repository.logout();
+            emit(AuthUnauthenticated());
+          }
+        } catch (e) {
+          // В случае ошибки сети можно либо оставить AuthAuthenticated (если токен просто не проверился),
+          // либо выкинуть на логин. Для надежности при "invalid token" лучше выкинуть.
+          await repository.logout();
+          emit(AuthUnauthenticated());
+        }
       } else {
         emit(AuthUnauthenticated());
       }
@@ -44,7 +58,7 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
         );
         if (token != null) {
           final user = await repository.getCurrentUser();
-          emit(AuthAuthenticated(token, user: user));
+          emit(AuthRegistered(token, user: user));
         } else {
           emit(AuthUnauthenticated());
         }

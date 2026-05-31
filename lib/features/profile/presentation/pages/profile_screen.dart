@@ -3,6 +3,7 @@ import 'dart:io';
 import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:social_network/core/enums/app_input_type.dart';
 import 'package:social_network/core/theme/app_dimensions.dart';
 import 'package:social_network/core/theme/app_text_styles.dart';
 import 'package:social_network/core/theme/app_theme_colors.dart';
@@ -109,9 +110,15 @@ class _ProfileScreenState extends State<ProfileScreen> {
   void _onSave() {
     final request = Input$EditProfileRequest(
       email: _emailController.text,
-      firstName: _firstNameController.text.isEmpty ? null : _firstNameController.text,
-      lastName: _lastNameController.text.isEmpty ? null : _lastNameController.text,
-      middleName: _surnameController.text.isEmpty ? null : _surnameController.text,
+      firstName: _firstNameController.text.isEmpty
+          ? null
+          : _firstNameController.text,
+      lastName: _lastNameController.text.isEmpty
+          ? null
+          : _lastNameController.text,
+      middleName: _surnameController.text.isEmpty
+          ? null
+          : _surnameController.text,
       phone: _phoneController.text.isEmpty ? null : _phoneController.text,
       country: _countryController.text.isEmpty ? null : _countryController.text,
       gender: _selectedGender,
@@ -141,9 +148,9 @@ class _ProfileScreenState extends State<ProfileScreen> {
             const SnackBar(content: Text('Profile updated successfully')),
           );
         } else if (state is ProfileFailure) {
-          ScaffoldMessenger.of(context).showSnackBar(
-            SnackBar(content: Text('Error: ${state.message}')),
-          );
+          ScaffoldMessenger.of(
+            context,
+          ).showSnackBar(SnackBar(content: Text('Error: ${state.message}')));
         }
       },
       child: Scaffold(
@@ -215,7 +222,9 @@ class _ProfileScreenState extends State<ProfileScreen> {
                   const SizedBox(height: 32),
                   Text(
                     'Personal info',
-                    style: AppTextStyles.body1.copyWith(color: colors.textPrimary),
+                    style: AppTextStyles.body1.copyWith(
+                      color: colors.textPrimary,
+                    ),
                   ),
                   const SizedBox(height: 16),
                   AppInput(
@@ -223,6 +232,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                     type: AppInputType.standard,
                     labelText: 'First name',
                     hintText: 'Enter your first name',
+                    showValidation: false,
                   ),
                   const SizedBox(height: 16),
                   AppInput(
@@ -230,6 +240,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                     type: AppInputType.standard,
                     labelText: 'Last name',
                     hintText: 'Enter your last name',
+                    showValidation: false,
                   ),
                   const SizedBox(height: 16),
                   AppInput(
@@ -237,11 +248,14 @@ class _ProfileScreenState extends State<ProfileScreen> {
                     type: AppInputType.standard,
                     labelText: 'Surname',
                     hintText: 'Enter your surname',
+                    showValidation: false,
                   ),
                   const SizedBox(height: 32),
                   Text(
                     'Gender',
-                    style: AppTextStyles.body1.copyWith(color: colors.textPrimary),
+                    style: AppTextStyles.body1.copyWith(
+                      color: colors.textPrimary,
+                    ),
                   ),
                   const SizedBox(height: 16),
                   AppRadioSelector<Enum$GenderType?>(
@@ -257,7 +271,9 @@ class _ProfileScreenState extends State<ProfileScreen> {
                   const SizedBox(height: 16),
                   Text(
                     'Date of birth',
-                    style: AppTextStyles.body1.copyWith(color: colors.textPrimary),
+                    style: AppTextStyles.body1.copyWith(
+                      color: colors.textPrimary,
+                    ),
                   ),
                   const SizedBox(height: 16),
                   AppInput(
@@ -265,33 +281,37 @@ class _ProfileScreenState extends State<ProfileScreen> {
                     type: AppInputType.standard,
                     labelText: 'B-day',
                     hintText: 'Enter B-day',
+                    showValidation: false,
                     readOnly: true,
                     onTap: _showDatePicker,
                   ),
                   const SizedBox(height: 32),
                   Text(
                     'Account info',
-                    style: AppTextStyles.body1.copyWith(color: colors.textPrimary),
+                    style: AppTextStyles.body1.copyWith(
+                      color: colors.textPrimary,
+                    ),
                   ),
                   const SizedBox(height: 16),
                   AppInput(
                     controller: _emailController,
                     type: AppInputType.email,
                     labelText: 'Email',
+                    showValidation: false,
                     hintText: 'Enter your email',
                   ),
                   const SizedBox(height: 16),
                   AppInput(
                     controller: _phoneController,
-                    type: AppInputType.standard,
-                    labelText: 'Phone number',
-                    hintText: 'Enter phone number',
+                    showValidation: false,
+                    type: AppInputType.phone,
                   ),
                   const SizedBox(height: 16),
                   AppInput(
                     controller: _countryController,
                     type: AppInputType.standard,
                     labelText: 'Country',
+                    showValidation: false,
                     hintText: 'Enter your country',
                   ),
                   const SizedBox(height: 24),
