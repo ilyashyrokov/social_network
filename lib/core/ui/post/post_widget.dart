@@ -1,5 +1,6 @@
 import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
+import 'package:share_plus/share_plus.dart';
 import 'package:social_network/core/data/posts.graphql.dart';
 import 'package:social_network/core/router/auto_router_config.gr.dart';
 import 'package:social_network/core/theme/app_text_styles.dart';
@@ -82,8 +83,8 @@ class _PostWidgetState extends State<PostWidget> {
     final colors = context.colors;
     final String authorDisplayName =
         (widget.authorSurname != null && widget.authorSurname!.isNotEmpty)
-            ? '${widget.authorName} ${widget.authorSurname![0]}.'
-            : widget.authorName;
+        ? '${widget.authorName} ${widget.authorSurname![0]}.'
+        : widget.authorName;
 
     return GestureDetector(
       onTap: () {
@@ -175,7 +176,11 @@ class _PostWidgetState extends State<PostWidget> {
                     ),
                     const SizedBox(width: 16),
                     AppIconButton(
-                      onPressed: () {},
+                      onPressed: () {
+                        SharePlus.instance.share(
+                          ShareParams(text: widget.title),
+                        );
+                      },
                       iconPath: 'assets/icons/share.svg',
                       size: 20,
                       color: colors.iconPrimary,
