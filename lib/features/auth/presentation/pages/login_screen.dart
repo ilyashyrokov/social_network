@@ -62,86 +62,88 @@ class _LoginScreenState extends State<LoginScreen> {
             padding: AppDimensions.authScreenPadding,
             child: Align(
               alignment: Alignment.bottomCenter,
-              child: Column(
-                mainAxisSize: MainAxisSize.min,
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: [
-                  Text(
-                    'Log in',
-                    style: AppTextStyles.title3.copyWith(
-                      color: colors.textAccent,
-                    ),
-                  ),
-                  const SizedBox(height: 6),
-                  Text(
-                    'You will be able to fully communicate',
-                    style: AppTextStyles.body5.copyWith(
-                      color: colors.textPrimary,
-                    ),
-                  ),
-                  const SizedBox(height: 40),
-                  AppInput(
-                    type: AppInputType.email,
-                    controller: _emailController,
-                    onValidated: (isValid) {
-                      setState(() {
-                        _isEmailValid = isValid;
-                      });
-                    },
-                  ),
-                  const SizedBox(height: 16),
-                  AppInput(
-                    type: AppInputType.password,
-                    controller: _passwordController,
-                    onValidated: (isValid) {
-                      setState(() {
-                        _isPasswordValid = isValid;
-                      });
-                    },
-                  ),
-                  const SizedBox(height: 174),
-                  Row(
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    children: [
-                      Text(
-                        'No account?',
-                        style: AppTextStyles.body5.copyWith(
-                          color: colors.textPrimary,
-                        ),
+              child: SingleChildScrollView(
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    Text(
+                      'Log in',
+                      style: AppTextStyles.title3.copyWith(
+                        color: colors.textAccent,
                       ),
-                      const SizedBox(width: 4),
-                      AppTextButton(
-                        onPressed: () {
-                          context.router.replace(const RegistrationRoute());
-                        },
-                        label: 'Register',
-                        isDisabled: false,
+                    ),
+                    const SizedBox(height: 6),
+                    Text(
+                      'You will be able to fully communicate',
+                      style: AppTextStyles.body5.copyWith(
+                        color: colors.textPrimary,
                       ),
-                    ],
-                  ),
-                  const SizedBox(height: 24),
-                  Center(
-                    child: BlocBuilder<AuthBloc, AuthState>(
-                      builder: (context, state) {
-                        return LargeButton(
-                          label: 'Continue',
-                          isLoading: state is AuthLoading,
-                          onPressed: _isFormValid && state is! AuthLoading
-                              ? () {
-                                  context.read<AuthBloc>().add(
-                                    AuthLoginRequested(
-                                      email: _emailController.text,
-                                      password: _passwordController.text,
-                                    ),
-                                  );
-                                }
-                              : null,
-                          isDisabled: !_isFormValid || state is AuthLoading,
-                        );
+                    ),
+                    const SizedBox(height: 40),
+                    AppInput(
+                      type: AppInputType.email,
+                      controller: _emailController,
+                      onValidated: (isValid) {
+                        setState(() {
+                          _isEmailValid = isValid;
+                        });
                       },
                     ),
-                  ),
-                ],
+                    const SizedBox(height: 16),
+                    AppInput(
+                      type: AppInputType.password,
+                      controller: _passwordController,
+                      onValidated: (isValid) {
+                        setState(() {
+                          _isPasswordValid = isValid;
+                        });
+                      },
+                    ),
+                    const SizedBox(height: 174),
+                    Row(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        Text(
+                          'No account?',
+                          style: AppTextStyles.body5.copyWith(
+                            color: colors.textPrimary,
+                          ),
+                        ),
+                        const SizedBox(width: 4),
+                        AppTextButton(
+                          onPressed: () {
+                            context.router.replace(const RegistrationRoute());
+                          },
+                          label: 'Register',
+                          isDisabled: false,
+                        ),
+                      ],
+                    ),
+                    const SizedBox(height: 24),
+                    Center(
+                      child: BlocBuilder<AuthBloc, AuthState>(
+                        builder: (context, state) {
+                          return LargeButton(
+                            label: 'Continue',
+                            isLoading: state is AuthLoading,
+                            onPressed: _isFormValid && state is! AuthLoading
+                                ? () {
+                                    context.read<AuthBloc>().add(
+                                      AuthLoginRequested(
+                                        email: _emailController.text,
+                                        password: _passwordController.text,
+                                      ),
+                                    );
+                                  }
+                                : null,
+                            isDisabled: !_isFormValid || state is AuthLoading,
+                          );
+                        },
+                      ),
+                    ),
+                  ],
+                ),
               ),
             ),
           ),

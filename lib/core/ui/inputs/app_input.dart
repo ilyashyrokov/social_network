@@ -5,8 +5,6 @@ import 'package:social_network/core/theme/app_theme_colors.dart';
 import 'package:social_network/core/utils/app_input_suffix_button.dart';
 import 'package:social_network/core/utils/app_input_validation_result.dart';
 
-part '../../utils/input_validate.dart';
-
 class AppInput extends StatefulWidget {
   final AppInputType type;
   final TextEditingController? controller;
@@ -71,7 +69,7 @@ class _AppInputState extends State<AppInput> {
     _focusNode.addListener(_onFocusChange);
 
     WidgetsBinding.instance.addPostFrameCallback((_) {
-      inputValidate(showError: false);
+      _validate(showError: false);
     });
   }
 
@@ -86,9 +84,33 @@ class _AppInputState extends State<AppInput> {
   void _onFocusChange() {
     if (!_focusNode.hasFocus) {
       _wasTouched = true;
-      validate();
+      _validate();
     }
     setState(() {});
+  }
+
+  void validate({bool showError = true}) => _validate(showError: showError);
+
+  void _validate({bool showError = true}) {
+    if (widget.disabled) return;
+
+    final result = AppInputValidator.validate(
+      type: widget.type,
+      value: _controller.text,
+      required: widget.required,
+      compareController: widget.compareController,
+    );
+
+    setState(() {
+      isValid = result.isValid;
+      if (widget.showValidation && (showError || _wasTouched)) {
+        _errorText = result.errorText;
+      } else {
+        _errorText = null;
+      }
+    });
+
+    widget.onValidated?.call(result.isValid);
   }
 
   @override
@@ -142,9 +164,9 @@ class _AppInputState extends State<AppInput> {
         crossAxisAlignment: CrossAxisAlignment.start,
         mainAxisSize: MainAxisSize.min,
         children: [
-          if (widget.labelText != null || _getDefaultLabel().isNotEmpty)
+          if (widget.labelText != null || widget.type.defaultLabel.isNotEmpty)
             Text(
-              widget.labelText ?? _getDefaultLabel(),
+              widget.labelText ?? widget.type.defaultLabel,
               style: AppTextStyles.headline2.copyWith(color: stateColor),
             ),
           TextField(
@@ -156,7 +178,7 @@ class _AppInputState extends State<AppInput> {
             obscureText: isPassword ? _isObscured : false,
             obscuringCharacter: '*',
             cursorColor: colors.textPrimary,
-            keyboardType: _getKeyboardType(),
+            keyboardType: widget.type.keyboardType,
             style: AppTextStyles.body5.copyWith(color: mainTextColor),
             onChanged: (value) {
               widget.onChanged?.call(value);
@@ -166,7 +188,7 @@ class _AppInputState extends State<AppInput> {
             minLines: widget.expandable ? 1 : null,
             onSubmitted: widget.onSubmitted,
             decoration: InputDecoration(
-              hintText: widget.hintText ?? _getDefaultHint(),
+              hintText: widget.hintText ?? widget.type.defaultHint,
               labelText: null,
               floatingLabelBehavior: FloatingLabelBehavior.never,
               errorText: null,
@@ -216,48 +238,5 @@ class _AppInputState extends State<AppInput> {
         ],
       ),
     );
-  }
-
-  String _getDefaultLabel() {
-    switch (widget.type) {
-      case AppInputType.email:
-        return 'E-mail';
-      case AppInputType.password:
-        return 'Password';
-      case AppInputType.phone:
-        return 'Phone number';
-      case AppInputType.passwordConfirm:
-        return 'Password again';
-      case AppInputType.standard:
-        return '';
-    }
-  }
-
-  String _getDefaultHint() {
-    switch (widget.type) {
-      case AppInputType.email:
-        return 'Enter your e-mail';
-      case AppInputType.password:
-        return 'Enter your password';
-      case AppInputType.phone:
-        return 'Enter your phone number';
-      case AppInputType.passwordConfirm:
-        return 'Enter your password again';
-      case AppInputType.standard:
-        return '';
-    }
-  }
-
-  TextInputType _getKeyboardType() {
-    switch (widget.type) {
-      case AppInputType.email:
-        return TextInputType.emailAddress;
-      case AppInputType.phone:
-        return TextInputType.phone;
-      case AppInputType.password:
-      case AppInputType.passwordConfirm:
-      case AppInputType.standard:
-        return TextInputType.text;
-    }
   }
 }

@@ -11,21 +11,10 @@ part 'favourite_posts_state.dart';
 class FavouritePostsBloc
     extends Bloc<FavouritePostsEvent, FavouritePostsState> {
   final PostsRepository _postsRepository;
-  StreamSubscription? _likeSubscription;
 
   FavouritePostsBloc(this._postsRepository) : super(FavouritePostsInitial()) {
     on<FavouritePostsLoadRequested>(_onLoadRequested);
     on<FavouritePostToggled>(_onPostToggled);
-
-    _likeSubscription = _postsRepository.onLikeChanged.listen((event) {
-      add(
-        FavouritePostToggled(
-          postId: event.postId,
-          isLiked: event.isLiked,
-          post: event.post,
-        ),
-      );
-    });
   }
 
   Future<void> _onLoadRequested(
@@ -56,7 +45,6 @@ class FavouritePostsBloc
       );
 
       if (!event.isLiked) {
-        // Удаляем пост, если лайк убран
         updatedPosts.removeWhere((post) => post.id == event.postId);
         emit(FavouritePostsLoadSuccess(updatedPosts));
       } else {
@@ -65,7 +53,6 @@ class FavouritePostsBloc
         if (index != -1) {
           updatedPosts[index] = _updatePostFields(updatedPosts[index], true);
         } else if (event.post != null) {
-          // Если лайкнули на другом экране, добавляем в список избранного
           updatedPosts.insert(0, _updatePostFields(event.post!, true));
         }
         emit(FavouritePostsLoadSuccess(updatedPosts));
@@ -93,11 +80,5 @@ class FavouritePostsBloc
       author: post.author,
       $__typename: post.$__typename,
     );
-  }
-
-  @override
-  Future<void> close() {
-    _likeSubscription?.cancel();
-    return super.close();
   }
 }

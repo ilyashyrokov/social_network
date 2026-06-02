@@ -15,7 +15,7 @@ class EmptyScreenWidget extends StatelessWidget {
     final colors = context.colors;
     return Column(
       children: [
-        SizedBox(height: 152),
+        SizedBox(height: 182),
         Transform.rotate(
           angle: -math.pi / 56,
           child: const TextContainer(label: 'OOPS'),
@@ -23,6 +23,7 @@ class EmptyScreenWidget extends StatelessWidget {
         SizedBox(height: 24),
         Text(
           label,
+          textAlign: TextAlign.center,
           style: AppTextStyles.body5.copyWith(color: colors.textPrimary),
         ),
       ],

@@ -10,16 +10,11 @@ part 'my_posts_state.dart';
 
 class MyPostsBloc extends Bloc<MyPostsEvent, MyPostsState> {
   final PostsRepository _postsRepository;
-  StreamSubscription? _likeSubscription;
 
   MyPostsBloc(this._postsRepository) : super(MyPostsInitial()) {
     on<MyPostsLoadRequested>(_onLoadRequested);
     on<MyPostToggled>(_onPostToggled);
     on<MyPostDeleteRequested>(_onDeleteRequested);
-
-    _likeSubscription = _postsRepository.onLikeChanged.listen((event) {
-      add(MyPostToggled(postId: event.postId, isLiked: event.isLiked));
-    });
   }
 
   Future<void> _onLoadRequested(
@@ -82,17 +77,8 @@ class MyPostsBloc extends Bloc<MyPostsEvent, MyPostsState> {
 
         await _postsRepository.deletePost(event.postId);
       } catch (e) {
-        // If failed, we might want to reload or show an error, 
-        // but for simplicity we'll just keep the current state 
-        // (the optimistic update is already emitted, maybe better to revert if failed)
         add(MyPostsLoadRequested(isRefresh: true));
       }
     }
-  }
-
-  @override
-  Future<void> close() {
-    _likeSubscription?.cancel();
-    return super.close();
   }
 }

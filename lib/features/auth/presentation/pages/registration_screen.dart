@@ -67,99 +67,101 @@ class _RegistrationScreenState extends State<RegistrationScreen> {
             padding: AppDimensions.authScreenPadding,
             child: Align(
               alignment: Alignment.bottomCenter,
-              child: Column(
-                mainAxisSize: MainAxisSize.min,
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: [
-                  Text(
-                    'Join us',
-                    style: AppTextStyles.title3.copyWith(
-                      color: colors.textAccent,
-                    ),
-                  ),
-                  const SizedBox(height: 6),
-                  Text(
-                    'You will be able to fully communicate',
-                    style: AppTextStyles.body5.copyWith(
-                      color: colors.textPrimary,
-                    ),
-                  ),
-                  const SizedBox(height: 40),
-                  AppInput(
-                    type: AppInputType.email,
-                    controller: _emailController,
-                    onValidated: (isValid) {
-                      setState(() {
-                        _isEmailValid = isValid;
-                      });
-                    },
-                  ),
-                  const SizedBox(height: 16),
-                  AppInput(
-                    type: AppInputType.password,
-                    controller: _passwordController,
-                    onValidated: (isValid) {
-                      setState(() {
-                        _isPasswordValid = isValid;
-                      });
-                    },
-                  ),
-                  const SizedBox(height: 16),
-                  AppInput(
-                    type: AppInputType.passwordConfirm,
-                    controller: _confirmPasswordController,
-                    compareController: _passwordController,
-                    onValidated: (isValid) {
-                      setState(() {
-                        _isConfirmValid = isValid;
-                      });
-                    },
-                  ),
-                  const SizedBox(height: 91),
-                  Row(
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    children: [
-                      Text(
-                        'Already have an account?',
-                        style: AppTextStyles.body5.copyWith(
-                          color: colors.textPrimary,
-                        ),
+              child: SingleChildScrollView(
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    Text(
+                      'Join us',
+                      style: AppTextStyles.title3.copyWith(
+                        color: colors.textAccent,
                       ),
-                      const SizedBox(width: 4),
-                      AppTextButton(
-                        onPressed: () {
-                          context.router.replace(const LoginRoute());
-                        },
-                        label: 'Log in',
-                        isDisabled: false,
+                    ),
+                    const SizedBox(height: 6),
+                    Text(
+                      'You will be able to fully communicate',
+                      style: AppTextStyles.body5.copyWith(
+                        color: colors.textPrimary,
                       ),
-                    ],
-                  ),
-                  const SizedBox(height: 24),
-                  Center(
-                    child: BlocBuilder<AuthBloc, AuthState>(
-                      builder: (context, state) {
-                        return LargeButton(
-                          label: 'Continue',
-                          isLoading: state is AuthLoading,
-                          onPressed: _isFormValid && state is! AuthLoading
-                              ? () {
-                                  context.read<AuthBloc>().add(
-                                    AuthRegistrationRequested(
-                                      email: _emailController.text,
-                                      password: _passwordController.text,
-                                      passwordConfirm:
-                                          _confirmPasswordController.text,
-                                    ),
-                                  );
-                                }
-                              : null,
-                          isDisabled: !_isFormValid || state is AuthLoading,
-                        );
+                    ),
+                    const SizedBox(height: 40),
+                    AppInput(
+                      type: AppInputType.email,
+                      controller: _emailController,
+                      onValidated: (isValid) {
+                        setState(() {
+                          _isEmailValid = isValid;
+                        });
                       },
                     ),
-                  ),
-                ],
+                    const SizedBox(height: 16),
+                    AppInput(
+                      type: AppInputType.password,
+                      controller: _passwordController,
+                      onValidated: (isValid) {
+                        setState(() {
+                          _isPasswordValid = isValid;
+                        });
+                      },
+                    ),
+                    const SizedBox(height: 16),
+                    AppInput(
+                      type: AppInputType.passwordConfirm,
+                      controller: _confirmPasswordController,
+                      compareController: _passwordController,
+                      onValidated: (isValid) {
+                        setState(() {
+                          _isConfirmValid = isValid;
+                        });
+                      },
+                    ),
+                    const SizedBox(height: 91),
+                    Row(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        Text(
+                          'Already have an account?',
+                          style: AppTextStyles.body5.copyWith(
+                            color: colors.textPrimary,
+                          ),
+                        ),
+                        const SizedBox(width: 4),
+                        AppTextButton(
+                          onPressed: () {
+                            context.router.replace(const LoginRoute());
+                          },
+                          label: 'Log in',
+                          isDisabled: false,
+                        ),
+                      ],
+                    ),
+                    const SizedBox(height: 24),
+                    Center(
+                      child: BlocBuilder<AuthBloc, AuthState>(
+                        builder: (context, state) {
+                          return LargeButton(
+                            label: 'Continue',
+                            isLoading: state is AuthLoading,
+                            onPressed: _isFormValid && state is! AuthLoading
+                                ? () {
+                                    context.read<AuthBloc>().add(
+                                      AuthRegistrationRequested(
+                                        email: _emailController.text,
+                                        password: _passwordController.text,
+                                        passwordConfirm:
+                                            _confirmPasswordController.text,
+                                      ),
+                                    );
+                                  }
+                                : null,
+                            isDisabled: !_isFormValid || state is AuthLoading,
+                          );
+                        },
+                      ),
+                    ),
+                  ],
+                ),
               ),
             ),
           ),

@@ -27,35 +27,30 @@ class _OnboardingAnimatedIconState extends State<OnboardingAnimatedIcon>
     super.initState();
     _controller = AnimationController(
       vsync: this,
-      duration: const Duration(milliseconds: 600),
+      duration: const Duration(milliseconds: 1200),
     );
 
-    _colorAnimation = TweenSequence<Color?>(
-      [
-        TweenSequenceItem(
-          tween: ColorTween(
-            begin: AppColors.grayscale200,
-            end: AppColors.grayscale700,
-          ),
-          weight: 50,
+    _colorAnimation = TweenSequence<Color?>([
+      TweenSequenceItem(
+        tween: ColorTween(
+          begin: AppColors.grayscale200,
+          end: AppColors.grayscale700,
         ),
-        TweenSequenceItem(
-          tween: ColorTween(
-            begin: AppColors.grayscale700,
-            end: AppColors.lime250,
-          ),
-          weight: 50,
+        weight: 50,
+      ),
+      TweenSequenceItem(
+        tween: ColorTween(
+          begin: AppColors.grayscale700,
+          end: AppColors.lime250,
         ),
-      ],
-    ).animate(_controller);
+        weight: 50,
+      ),
+    ]).animate(_controller);
 
     _scaleAnimation = Tween<double>(
       begin: 1.0,
       end: 1.2,
-    ).animate(CurvedAnimation(
-      parent: _controller,
-      curve: Curves.easeInOut,
-    ));
+    ).animate(CurvedAnimation(parent: _controller, curve: Curves.easeInOut));
 
     _controller.repeat(reverse: true);
   }

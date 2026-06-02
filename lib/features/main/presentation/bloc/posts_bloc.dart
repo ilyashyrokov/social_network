@@ -11,21 +11,10 @@ part 'posts_state.dart';
 
 class PostsBloc extends Bloc<PostsEvent, PostsState> {
   final PostsRepository _postsRepository;
-  StreamSubscription? _likeSubscription;
 
   PostsBloc(this._postsRepository) : super(PostsState()) {
     on<PostsFetchRequested>(_onPostsFetchRequested);
     on<PostLikeToggled>(_onPostLikeToggled);
-
-    _likeSubscription = _postsRepository.onLikeChanged.listen((event) {
-      add(
-        _InternalLikeUpdate(
-          postId: event.postId,
-          isLiked: event.isLiked,
-          post: event.post,
-        ),
-      );
-    });
   }
 
   Future<void> _onPostsFetchRequested(
@@ -87,20 +76,14 @@ class PostsBloc extends Bloc<PostsEvent, PostsState> {
   }
 
   void _onPostLikeToggled(PostLikeToggled event, Emitter<PostsState> emit) {
-    bool? newIsLiked;
-    if (event is _InternalLikeUpdate) {
-      newIsLiked = event.isLiked;
-    } else {
-      newIsLiked = !event.wasLiked;
-    }
+    final bool newIsLiked = !event.wasLiked;
 
-    // Обновляем состояние списка локально
     final updatedPosts = state.posts.map((post) {
       if (post.id == event.postId) {
         if (post.isLiked == newIsLiked) return post;
 
         final double currentLikes = post.likesCount;
-        final double newLikesCount = newIsLiked!
+        final double newLikesCount = newIsLiked
             ? currentLikes + 1
             : (currentLikes > 0 ? currentLikes - 1 : 0);
 
@@ -111,27 +94,6 @@ class PostsBloc extends Bloc<PostsEvent, PostsState> {
 
     emit(state.copyWith(posts: updatedPosts));
 
-    if (event is! _InternalLikeUpdate) {
-      _postsRepository.toggleLike(
-        event.postId,
-        event.wasLiked,
-        post: event.post,
-      );
-    }
+    _postsRepository.toggleLike(event.postId, event.wasLiked, post: event.post);
   }
-
-  @override
-  Future<void> close() {
-    _likeSubscription?.cancel();
-    return super.close();
-  }
-}
-
-class _InternalLikeUpdate extends PostLikeToggled {
-  final bool isLiked;
-  _InternalLikeUpdate({
-    required String postId,
-    required this.isLiked,
-    super.post,
-  }) : super(postId: postId, wasLiked: !isLiked);
 }

@@ -1,3 +1,4 @@
+import 'dart:io';
 import 'dart:math' as math;
 
 import 'package:auto_route/auto_route.dart';
@@ -12,7 +13,8 @@ import 'package:social_network/core/ui/buttons/elevated_buttons/large_button.dar
 import 'package:social_network/core/ui/buttons/text_buttons/app_text_button.dart';
 import 'package:social_network/core/ui/text_container/text_container.dart';
 import 'package:social_network/features/auth/presentation/bloc/auth_bloc.dart';
-import 'package:social_network/features/onBoarding%20/presentation/widgets/onboarding_animated_icon.dart';
+
+import '../widgets/android_loading_screen.dart';
 
 @RoutePage()
 class Onboardingscreen extends StatefulWidget {
@@ -66,6 +68,10 @@ class _OnboardingscreenState extends State<Onboardingscreen> {
           return const Scaffold(backgroundColor: Colors.black);
         }
 
+        if (isDependenciesLoading && Platform.isAndroid) {
+          return const AndroidLoadingScreen();
+        }
+
         return Theme(
           data: AppTheme.dark,
           child: Scaffold(
@@ -107,16 +113,8 @@ class _OnboardingscreenState extends State<Onboardingscreen> {
                       ),
                       const Spacer(),
 
-                      // Пока загружаются "зависимости" (проверка токена), показываем лоадер
-                      if (isDependenciesLoading)
-                        const Center(
-                          child: OnboardingAnimatedIcon(
-                            assetPath: 'assets/icons/onboarding1.svg',
-                          ),
-                        ),
-
-                      // Кнопки появляются только когда загрузка завершена и пользователь не авторизован
-                      if (state is AuthUnauthenticated) ...[
+                      if (state is AuthUnauthenticated &&
+                          !isDependenciesLoading) ...[
                         Row(
                           mainAxisAlignment: MainAxisAlignment.center,
                           children: [
