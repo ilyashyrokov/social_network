@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:social_network/core/theme/app_colors.dart';
 import 'package:social_network/core/theme/app_text_styles.dart';
 import 'package:social_network/core/theme/app_theme_colors.dart';
 
@@ -53,7 +54,9 @@ class _TabButtonState extends State<TabButton> {
             child: Container(
               width: 343 / 2,
               height: 47,
-              decoration: BoxDecoration(color: colors.primaryInitial),
+              decoration: BoxDecoration(
+                color: isDark ? AppColors.lime100 : colors.primaryInitial,
+              ),
             ),
           ),
           Row(
