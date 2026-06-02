@@ -1,6 +1,7 @@
 import 'dart:io';
 
 import 'package:auto_route/auto_route.dart';
+import 'package:dotted_border/dotted_border.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/flutter_svg.dart';
@@ -67,6 +68,7 @@ class _AddPostViewState extends State<AddPostView> {
   @override
   Widget build(BuildContext context) {
     final colors = context.colors;
+    final isDark = Theme.of(context).brightness == Brightness.dark;
 
     return BlocListener<AddPostBloc, AddPostState>(
       listener: (context, state) {
@@ -110,46 +112,50 @@ class _AddPostViewState extends State<AddPostView> {
                         },
                       );
                     },
-                    child: Container(
-                      height: 166,
-                      width: double.infinity,
-                      decoration: BoxDecoration(
-                        borderRadius: BorderRadius.circular(24),
-                        border: Border.all(
-                          color: _selectedImage != null
-                              ? Colors.transparent
-                              : colors.borderDefault,
-                          width: 1.5,
+                    child: DottedBorder(
+                      options: RoundedRectDottedBorderOptions(
+                        dashPattern: [10, 5],
+                        strokeWidth: 1.5,
+                        color: colors.borderDefault,
+                        radius: Radius.circular(27),
+                      ),
+                      child: Container(
+                        height: 166,
+                        width: double.infinity,
+                        decoration: BoxDecoration(
+                          borderRadius: BorderRadius.circular(24),
+                          color: isDark
+                              ? colors.bgTertiary
+                              : colors.bgSecondary,
+                          image: _selectedImage != null
+                              ? DecorationImage(
+                                  image: FileImage(_selectedImage!),
+                                  fit: BoxFit.cover,
+                                )
+                              : null,
                         ),
-                        color: colors.bgSecondary,
-                        image: _selectedImage != null
-                            ? DecorationImage(
-                                image: FileImage(_selectedImage!),
-                                fit: BoxFit.cover,
+                        child: _selectedImage == null
+                            ? Column(
+                                mainAxisAlignment: MainAxisAlignment.center,
+                                children: [
+                                  SvgPicture.asset(
+                                    'assets/icons/cloud.svg',
+                                    colorFilter: ColorFilter.mode(
+                                      colors.iconPrimary,
+                                      BlendMode.srcIn,
+                                    ),
+                                  ),
+                                  const SizedBox(height: 8),
+                                  Text(
+                                    'Upload your photo here',
+                                    style: AppTextStyles.body3.copyWith(
+                                      color: colors.textPrimary,
+                                    ),
+                                  ),
+                                ],
                               )
                             : null,
                       ),
-                      child: _selectedImage == null
-                          ? Column(
-                              mainAxisAlignment: MainAxisAlignment.center,
-                              children: [
-                                SvgPicture.asset(
-                                  'assets/icons/cloud.svg',
-                                  colorFilter: ColorFilter.mode(
-                                    colors.iconPrimary,
-                                    BlendMode.srcIn,
-                                  ),
-                                ),
-                                const SizedBox(height: 8),
-                                Text(
-                                  'Upload your photo here',
-                                  style: AppTextStyles.body3.copyWith(
-                                    color: colors.textPrimary,
-                                  ),
-                                ),
-                              ],
-                            )
-                          : null,
                     ),
                   ),
                   const SizedBox(height: 24),
