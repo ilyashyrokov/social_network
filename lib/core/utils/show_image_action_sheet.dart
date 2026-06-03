@@ -24,53 +24,116 @@ void showImageActionSheet(
   showCupertinoModalPopup<void>(
     context: context,
     barrierColor: colors.bgOverlay,
-    builder: (BuildContext dialogContext) => CupertinoTheme(
-      data: CupertinoThemeData(barBackgroundColor: colors.bgPrimary),
-      child: CupertinoActionSheet(
-        actions: <CupertinoActionSheetAction>[
-          CupertinoActionSheetAction(
-            onPressed: () {
-              Navigator.pop(dialogContext);
-              pickImage(ImageSource.camera);
-            },
-            child: Text(
-              'Take a photo',
-              style: AppTextStyles.body2.copyWith(color: colors.textAccent),
-            ),
-          ),
-          CupertinoActionSheetAction(
-            onPressed: () {
-              Navigator.pop(dialogContext);
-              pickImage(ImageSource.gallery);
-            },
-            child: Text(
-              'Choose from the library',
-              style: AppTextStyles.body2.copyWith(color: colors.textAccent),
-            ),
-          ),
-          if (showDelete && onDelete != null)
-            CupertinoActionSheetAction(
-              isDestructiveAction: true,
-              onPressed: () {
-                Navigator.pop(dialogContext);
-                onDelete.call();
-              },
-              child: Text(
-                'Delete photo',
-                style: AppTextStyles.body2.copyWith(color: colors.textNegative),
+    builder: (BuildContext dialogContext) => SafeArea(
+      child: Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Container(
+              clipBehavior: Clip.antiAlias,
+              decoration: BoxDecoration(
+                color: colors.bgPrimary,
+                borderRadius: BorderRadius.circular(14),
+              ),
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  _ActionTile(
+                    title: 'Take a photo',
+                    textColor: colors.textAccent,
+                    onTap: () {
+                      Navigator.pop(dialogContext);
+                      pickImage(ImageSource.camera);
+                    },
+                  ),
+                  _Separator(color: colors.borderDefault),
+                  _ActionTile(
+                    title: 'Choose from the library',
+                    textColor: colors.textAccent,
+                    onTap: () {
+                      Navigator.pop(dialogContext);
+                      pickImage(ImageSource.gallery);
+                    },
+                  ),
+                  if (showDelete && onDelete != null) ...[
+                    _Separator(color: colors.borderDefault),
+                    _ActionTile(
+                      title: 'Delete photo',
+                      textColor: colors.textNegative,
+                      onTap: () {
+                        Navigator.pop(dialogContext);
+                        onDelete.call();
+                      },
+                    ),
+                  ],
+                ],
               ),
             ),
-        ],
-        cancelButton: CupertinoActionSheetAction(
-          onPressed: () {
-            Navigator.pop(dialogContext);
-          },
-          child: Text(
-            'Cancel',
-            style: AppTextStyles.body2.copyWith(color: colors.textAccent),
-          ),
+            const SizedBox(height: 8),
+            Container(
+              clipBehavior: Clip.antiAlias,
+              decoration: BoxDecoration(
+                color: colors.bgPrimary,
+                borderRadius: BorderRadius.circular(14),
+              ),
+              child: _ActionTile(
+                title: 'Cancel',
+                textColor: colors.textAccent,
+                isBold: true,
+                onTap: () => Navigator.pop(dialogContext),
+              ),
+            ),
+          ],
         ),
       ),
     ),
   );
+}
+
+class _ActionTile extends StatelessWidget {
+  final String title;
+  final Color textColor;
+  final VoidCallback onTap;
+  final bool isBold;
+
+  const _ActionTile({
+    required this.title,
+    required this.textColor,
+    required this.onTap,
+    this.isBold = false,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return CupertinoButton(
+      padding: EdgeInsets.zero,
+      onPressed: onTap,
+      minSize: 0,
+      child: Container(
+        width: double.infinity,
+        padding: const EdgeInsets.symmetric(vertical: 18),
+        child: Center(
+          child: Text(
+            title,
+            style: AppTextStyles.body2.copyWith(
+              color: textColor,
+              fontWeight: isBold ? FontWeight.w600 : FontWeight.w400,
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class _Separator extends StatelessWidget {
+  final Color color;
+
+  const _Separator({required this.color});
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(height: 0.5, color: color);
+  }
 }
