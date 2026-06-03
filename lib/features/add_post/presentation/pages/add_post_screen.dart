@@ -189,9 +189,9 @@ class _AddPostViewState extends State<AddPostView> {
                           _isTitleValid &&
                           _isDescriptionValid &&
                           _selectedImage != null;
-
                       return LargeButton(
                         label: 'Publish',
+                        isLoading: isLoading,
                         onPressed: (isLoading || !canPublish)
                             ? null
                             : _onPublish,
