@@ -89,6 +89,7 @@ class AppRadioSelector<T> extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         AppRadioButton<T>(
           value: value1,
@@ -96,7 +97,7 @@ class AppRadioSelector<T> extends StatelessWidget {
           onChanged: onChanged,
           label: label1,
         ),
-        const SizedBox(height: 16),
+        const SizedBox(height: 18),
         AppRadioButton<T>(
           value: value2,
           groupValue: groupValue,

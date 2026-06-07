@@ -73,7 +73,6 @@ class _MainViewState extends State<MainView> {
       body: SafeArea(
         child: Column(
           children: [
-            const SizedBox(height: 16),
             Center(
               child: TabButton(
                 firstTabLabel: 'New',
@@ -91,7 +90,7 @@ class _MainViewState extends State<MainView> {
                 },
               ),
             ),
-            const SizedBox(height: 16),
+            const SizedBox(height: 40),
             Expanded(
               child: BlocBuilder<PostsBloc, PostsState>(
                 builder: (context, state) {

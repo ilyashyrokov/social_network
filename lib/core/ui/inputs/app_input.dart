@@ -193,7 +193,7 @@ class _AppInputState extends State<AppInput> {
               floatingLabelBehavior: FloatingLabelBehavior.never,
               errorText: null,
               isDense: true,
-              contentPadding: const EdgeInsets.only(top: 12, bottom: 16),
+              contentPadding: const EdgeInsets.only(top: 16, bottom: 19),
               hintStyle: AppTextStyles.body5.copyWith(
                 color: colors.textTertiary,
               ),

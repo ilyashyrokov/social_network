@@ -80,19 +80,22 @@ class MyPostsScreen extends StatelessWidget {
             return const SizedBox.shrink();
           },
         ),
-        floatingActionButton: Builder(
-          builder: (context) => RoundIconButton(
-            size: 56,
-            iconSize: 24,
-            onPressed: () async {
-              final success = await context.router.push(const AddPostRoute());
-              if (success == true && context.mounted) {
-                context.read<MyPostsBloc>().add(
-                  MyPostsLoadRequested(isRefresh: true),
-                );
-              }
-            },
-            iconPath: 'assets/icons/add.svg',
+        floatingActionButton: Padding(
+          padding: EdgeInsetsGeometry.only(bottom: 16, right: 3),
+          child: Builder(
+            builder: (context) => RoundIconButton(
+              size: 56,
+              iconSize: 24,
+              onPressed: () async {
+                final success = await context.router.push(const AddPostRoute());
+                if (success == true && context.mounted) {
+                  context.read<MyPostsBloc>().add(
+                    MyPostsLoadRequested(isRefresh: true),
+                  );
+                }
+              },
+              iconPath: 'assets/icons/add.svg',
+            ),
           ),
         ),
       ),

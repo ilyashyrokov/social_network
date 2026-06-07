@@ -59,13 +59,15 @@ class AppScreen extends StatelessWidget {
               ),
               drawerEnableOpenDragGesture: false,
               appBar: PreferredSize(
-                preferredSize: const Size.fromHeight(76),
+                preferredSize: const Size.fromHeight(77),
                 child: SafeArea(
                   bottom: false,
                   child: AvatarAppBar(label: appBarLabel, avatarUrl: avatarUrl),
                 ),
               ),
-              body: child,
+              body: SafeArea(
+                child: Padding(padding: EdgeInsets.only(top: 20), child: child),
+              ),
               bottomNavigationBar: NavigationAppBar(
                 currentIndex: activeIndex,
                 onTap: (index) {
