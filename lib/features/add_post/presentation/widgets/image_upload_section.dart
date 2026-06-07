@@ -63,7 +63,7 @@ class ImageUploadSection extends StatelessWidget {
       children: [
         SvgPicture.asset(
           'assets/icons/cloud.svg',
-          colorFilter: ColorFilter.mode(colors.iconPrimary, BlendMode.srcIn),
+          colorFilter: ColorFilter.mode(colors.iconAccent, BlendMode.srcIn),
         ),
         const SizedBox(height: 8),
         Text(
