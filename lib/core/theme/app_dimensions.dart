@@ -17,7 +17,7 @@ abstract class AppDimensions {
 
   static const EdgeInsets expandedPostScreenPadding = EdgeInsets.fromLTRB(
     20,
-    15,
+    8,
     8,
     32,
   );

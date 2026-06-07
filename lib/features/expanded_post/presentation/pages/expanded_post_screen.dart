@@ -118,7 +118,7 @@ class _ExpandedPostScreenState extends State<ExpandedPostScreen> {
                 widget.description,
                 style: AppTextStyles.body6.copyWith(color: colors.textPrimary),
               ),
-              const SizedBox(height: 20),
+              const SizedBox(height: 22),
               Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
@@ -145,14 +145,14 @@ class _ExpandedPostScreenState extends State<ExpandedPostScreen> {
                             : colors.iconSecondary,
                         pressedColor: colors.iconAccent,
                       ),
-                      const SizedBox(width: 8),
+                      const SizedBox(width: 4),
                       Text(
                         _likesCount.toString(),
                         style: AppTextStyles.body6.copyWith(
                           color: colors.iconSecondary,
                         ),
                       ),
-                      const SizedBox(width: 16),
+                      const SizedBox(width: 12),
                       AppIconButton(
                         onPressed: () {
                           sharePost(widget.title);
