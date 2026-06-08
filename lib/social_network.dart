@@ -7,15 +7,16 @@ import 'package:social_network/core/router/auto_router_config.dart';
 import 'package:social_network/core/router/auto_router_config.gr.dart';
 import 'package:social_network/core/theme/app_theme.dart';
 import 'package:social_network/core/theme/bloc/theme_state.dart';
-import 'package:social_network/features/auth/data/repositiories/auth_repository.dart';
 import 'package:social_network/features/auth/presentation/bloc/auth_bloc.dart';
 import 'package:social_network/features/profile/data/repositories/profile_repository.dart';
 import 'package:social_network/features/profile/presentation/bloc/profile_bloc.dart';
 
 import 'core/theme/bloc/theme_bloc.dart';
+import 'features/auth/data/repositories/auth_repository.dart';
 
 class SocialNetwork extends StatefulWidget {
   final ThemeMode initialThemeMode;
+
   const SocialNetwork({super.key, required this.initialThemeMode});
 
   @override
@@ -57,21 +58,21 @@ class _SocialNetworkState extends State<SocialNetwork> {
           BlocProvider(
             create: (context) => ProfileBloc(_profileRepository, _s3Repository),
           ),
-          BlocProvider(
-            create: (context) => ThemeBloc(widget.initialThemeMode),
-          ),
+          BlocProvider(create: (context) => ThemeBloc(widget.initialThemeMode)),
         ],
         child: BlocListener<AuthBloc, AuthState>(
           listener: (context, state) {
             final currentRoute = _appRouter.current.name;
+
             if (state is AuthAuthenticated) {
-              if (currentRoute == RegistrationRoute.name ||
-                  currentRoute == CongratulationsRoute.name) {
-                return;
+              if (currentRoute == LoginRoute.name ||
+                  currentRoute == RegistrationRoute.name ||
+                  currentRoute == Onboardingscreen.name) {
+                _appRouter.replaceAll([const AppRoute()]);
               }
-              _appRouter.replaceAll([const AppRoute()]);
             } else if (state is AuthUnauthenticated) {
-              if (currentRoute != Onboardingscreen.name) {
+              if (currentRoute != LoginRoute.name &&
+                  currentRoute != Onboardingscreen.name) {
                 _appRouter.replaceAll([const LoginRoute()]);
               }
             }

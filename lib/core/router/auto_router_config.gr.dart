@@ -30,7 +30,7 @@ import 'package:social_network/features/main/presentation/pages/main_screen.dart
     as _i7;
 import 'package:social_network/features/my_posts/presentation/pages/my_posts_screen.dart'
     as _i8;
-import 'package:social_network/features/onBoarding%20/presentation/pages/onboarding_screen.dart'
+import 'package:social_network/features/on_boarding/presentation/pages/onboarding_screen.dart'
     as _i9;
 import 'package:social_network/features/profile/presentation/pages/profile_screen.dart'
     as _i10;

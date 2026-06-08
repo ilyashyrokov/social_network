@@ -109,7 +109,7 @@ class _ActionTile extends StatelessWidget {
     return CupertinoButton(
       padding: EdgeInsets.zero,
       onPressed: onTap,
-      minSize: 0,
+      minimumSize: Size(0, 0),
       child: Container(
         width: double.infinity,
         padding: const EdgeInsets.symmetric(vertical: 18),

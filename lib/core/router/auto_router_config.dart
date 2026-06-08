@@ -1,7 +1,7 @@
 import 'package:auto_route/auto_route.dart';
 import 'package:social_network/core/router/auth_guard.dart';
-import 'package:social_network/features/auth/data/repositiories/auth_repository.dart';
 
+import '../../features/auth/data/repositories/auth_repository.dart';
 import 'auto_router_config.gr.dart';
 
 @AutoRouterConfig()
