@@ -39,61 +39,61 @@ class _TabButtonState extends State<TabButton> {
 
     return Container(
       height: 47,
-      width: 343,
+      width: double.infinity,
       clipBehavior: Clip.antiAlias,
       decoration: BoxDecoration(
         color: containerBg,
         borderRadius: BorderRadius.circular(16),
       ),
-      child: Stack(
+      child: Row(
         children: [
-          AnimatedPositioned(
-            duration: const Duration(milliseconds: 200),
-            curve: Curves.easeInOut,
-            left: _selectedIndex == 0 ? 0 : 343 / 2,
-            child: Container(
-              width: 343 / 2,
-              height: 47,
-              decoration: BoxDecoration(
-                color: isDark ? AppColors.lime100 : colors.primaryInitial,
+          Expanded(
+            child: GestureDetector(
+              onTap: () => _updateIndex(0),
+              behavior: HitTestBehavior.opaque,
+              child: Container(
+                decoration: BoxDecoration(
+                  color: _selectedIndex == 0
+                      ? (isDark ? AppColors.lime100 : colors.primaryInitial)
+                      : Colors.transparent,
+                  borderRadius: BorderRadius.zero,
+                ),
+                child: Center(
+                  child: Text(
+                    widget.firstTabLabel,
+                    style: AppTextStyles.headline2.copyWith(
+                      color: _selectedIndex == 0
+                          ? colors.textContrast
+                          : inactiveTextColor,
+                    ),
+                  ),
+                ),
               ),
             ),
           ),
-          Row(
-            children: [
-              Expanded(
-                child: GestureDetector(
-                  onTap: () => _updateIndex(0),
-                  behavior: HitTestBehavior.opaque,
-                  child: Center(
-                    child: Text(
-                      widget.firstTabLabel,
-                      style: AppTextStyles.headline2.copyWith(
-                        color: _selectedIndex == 0
-                            ? colors.textContrast
-                            : inactiveTextColor,
-                      ),
+          Expanded(
+            child: GestureDetector(
+              onTap: () => _updateIndex(1),
+              behavior: HitTestBehavior.opaque,
+              child: Container(
+                decoration: BoxDecoration(
+                  color: _selectedIndex == 1
+                      ? (isDark ? AppColors.lime100 : colors.primaryInitial)
+                      : Colors.transparent,
+                  borderRadius: BorderRadius.zero,
+                ),
+                child: Center(
+                  child: Text(
+                    widget.secondTabLabel,
+                    style: AppTextStyles.headline2.copyWith(
+                      color: _selectedIndex == 1
+                          ? colors.textContrast
+                          : inactiveTextColor,
                     ),
                   ),
                 ),
               ),
-              Expanded(
-                child: GestureDetector(
-                  onTap: () => _updateIndex(1),
-                  behavior: HitTestBehavior.opaque,
-                  child: Center(
-                    child: Text(
-                      widget.secondTabLabel,
-                      style: AppTextStyles.headline2.copyWith(
-                        color: _selectedIndex == 1
-                            ? colors.textContrast
-                            : inactiveTextColor,
-                      ),
-                    ),
-                  ),
-                ),
-              ),
-            ],
+            ),
           ),
         ],
       ),

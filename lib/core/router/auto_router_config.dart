@@ -23,9 +23,19 @@ class AppRouter extends RootStackRouter {
       page: AppRoute.page,
       guards: [AuthGuard(authRepository)],
       children: [
-        AutoRoute(page: MainRoute.page),
-        AutoRoute(page: FavoritesRoute.page),
-        AutoRoute(page: MyPostsRoute.page),
+        CustomRoute(
+          page: MainRoute.page,
+          transitionsBuilder: TransitionsBuilders.noTransition,
+          initial: true,
+        ),
+        CustomRoute(
+          page: FavoritesRoute.page,
+          transitionsBuilder: TransitionsBuilders.noTransition,
+        ),
+        CustomRoute(
+          page: MyPostsRoute.page,
+          transitionsBuilder: TransitionsBuilders.noTransition,
+        ),
       ],
     ),
   ];

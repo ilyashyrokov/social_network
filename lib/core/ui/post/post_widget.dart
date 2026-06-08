@@ -7,6 +7,7 @@ import 'package:social_network/core/theme/app_theme_colors.dart';
 import 'package:social_network/core/ui/avatar/app_avatar.dart';
 import 'package:social_network/core/ui/buttons/icon_buttons/app_icon_button.dart';
 
+import '../../utils/like_handler.dart';
 import '../../utils/share_post.dart';
 
 class PostWidget extends StatefulWidget {
@@ -67,16 +68,21 @@ class _PostWidgetState extends State<PostWidget> {
   }
 
   void toggleLike() {
-    final bool wasLiked = isLiked;
-    setState(() {
-      isLiked = !isLiked;
-      if (isLiked) {
-        likesCount++;
-      } else {
-        likesCount = likesCount > 0 ? likesCount - 1 : 0;
-      }
-    });
-    widget.onLikeTap?.call(wasLiked);
+    handleLike(
+      context: context,
+      id: widget.id,
+      currentIsLiked: isLiked,
+      currentLikesCount: likesCount,
+      post: widget.post,
+      onUpdate: (newIsLiked, newLikesCount) {
+        if (mounted) {
+          setState(() {
+            isLiked = newIsLiked;
+            likesCount = newLikesCount;
+          });
+        }
+      },
+    );
   }
 
   @override
@@ -113,7 +119,7 @@ class _PostWidgetState extends State<PostWidget> {
       },
       child: Container(
         color: colors.bgSecondary,
-        padding: const EdgeInsets.fromLTRB(24, 24, 24, 32),
+        padding: const EdgeInsets.fromLTRB(20, 24, 20, 32),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
