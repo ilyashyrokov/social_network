@@ -7,6 +7,7 @@ import 'package:social_network/core/theme/app_theme_colors.dart';
 import 'package:social_network/core/ui/app_bars/exit_app_bar.dart';
 import 'package:social_network/core/ui/avatar/app_avatar.dart';
 import 'package:social_network/core/ui/buttons/icon_buttons/app_icon_button.dart';
+import 'package:social_network/core/utils/share_post.dart';
 
 import '../../../../core/data/posts.graphql.dart';
 import '../../../../core/data/repositories/posts_repository.dart';
@@ -153,7 +154,9 @@ class _ExpandedPostScreenState extends State<ExpandedPostScreen> {
                       ),
                       const SizedBox(width: 16),
                       AppIconButton(
-                        onPressed: () {},
+                        onPressed: () {
+                          sharePost(widget.title);
+                        },
                         iconPath: 'assets/icons/share.svg',
                         size: 20,
                         color: colors.iconPrimary,

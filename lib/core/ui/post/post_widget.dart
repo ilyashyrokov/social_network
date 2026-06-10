@@ -1,12 +1,13 @@
 import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
-import 'package:share_plus/share_plus.dart';
 import 'package:social_network/core/data/posts.graphql.dart';
 import 'package:social_network/core/router/auto_router_config.gr.dart';
 import 'package:social_network/core/theme/app_text_styles.dart';
 import 'package:social_network/core/theme/app_theme_colors.dart';
 import 'package:social_network/core/ui/avatar/app_avatar.dart';
 import 'package:social_network/core/ui/buttons/icon_buttons/app_icon_button.dart';
+
+import '../../utils/share_post.dart';
 
 class PostWidget extends StatefulWidget {
   final String id;
@@ -184,9 +185,7 @@ class _PostWidgetState extends State<PostWidget> {
                     const SizedBox(width: 16),
                     AppIconButton(
                       onPressed: () {
-                        SharePlus.instance.share(
-                          ShareParams(text: widget.title),
-                        );
+                        sharePost(widget.title);
                       },
                       iconPath: 'assets/icons/share.svg',
                       size: 20,
