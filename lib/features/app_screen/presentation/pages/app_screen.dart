@@ -1,7 +1,7 @@
 import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:social_network/core/router/auto_router_config.gr.dart'; // Импортируем сгенерированные роуты
+import 'package:social_network/core/router/auto_router_config.gr.dart';
 import 'package:social_network/core/ui/app_bars/avatar_app_bar.dart';
 import 'package:social_network/core/ui/app_bars/navigation_app_bar.dart';
 import 'package:social_network/core/ui/drawer/app_drawer.dart';
@@ -14,13 +14,22 @@ class AppScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final List<String> titles = ['Main', 'Favorites', 'My posts'];
+    final List<PageRouteInfo> routes = [
+      MainRoute(),
+      FavoritesRoute(),
+      MyPostsRoute(),
+    ];
 
-    return AutoTabsRouter(
-      routes: [MainRoute(), FavoritesRoute(), MyPostsRoute()],
-      transitionBuilder: (context, child, animation) =>
-          FadeTransition(opacity: animation, child: child),
+    return AutoRouter(
       builder: (context, child) {
-        final tabsRouter = AutoTabsRouter.of(context);
+        final String currentRouteName = context.topRoute.name;
+
+        int activeIndex = 0;
+        if (currentRouteName == FavoritesRoute.name) {
+          activeIndex = 1;
+        } else if (currentRouteName == MyPostsRoute.name) {
+          activeIndex = 2;
+        }
 
         return BlocBuilder<AuthBloc, AuthState>(
           builder: (context, state) {
@@ -35,11 +44,12 @@ class AppScreen extends StatelessWidget {
               firstName = state.user?.firstName;
               lastName = state.user?.lastName;
             }
-            final String appBarLabel = tabsRouter.activeIndex == 0
+
+            final String appBarLabel = activeIndex == 0
                 ? (username != null && username.isNotEmpty
                       ? "Hello $username!"
                       : "Hello!")
-                : titles[tabsRouter.activeIndex];
+                : titles[activeIndex];
 
             return Scaffold(
               drawer: AppDrawer(
@@ -57,9 +67,9 @@ class AppScreen extends StatelessWidget {
               ),
               body: child,
               bottomNavigationBar: NavigationAppBar(
-                currentIndex: tabsRouter.activeIndex,
+                currentIndex: activeIndex,
                 onTap: (index) {
-                  tabsRouter.setActiveIndex(index);
+                  context.router.replace(routes[index]);
                 },
               ),
             );
