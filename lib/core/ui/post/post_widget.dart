@@ -129,7 +129,9 @@ class _PostWidgetState extends State<PostWidget> {
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
                   Text(
-                    widget.title,
+                    widget.title.length > 25
+                        ? '${widget.title.substring(0, 25)}...'
+                        : widget.title,
                     style: AppTextStyles.body2.copyWith(
                       color: colors.textPrimary,
                     ),
