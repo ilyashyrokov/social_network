@@ -87,8 +87,8 @@ class _PostWidgetState extends State<PostWidget> {
         : widget.authorName;
 
     return GestureDetector(
-      onTap: () {
-        context.router.navigate(
+      onTap: () async {
+        final result = await context.router.push(
           ExpandedPostRoute(
             id: widget.id,
             title: widget.title,
@@ -102,6 +102,13 @@ class _PostWidgetState extends State<PostWidget> {
             post: widget.post,
           ),
         );
+
+        if (result is Map<String, dynamic>) {
+          setState(() {
+            isLiked = result['isLiked'];
+            likesCount = result['likesCount'];
+          });
+        }
       },
       child: Container(
         color: colors.bgSecondary,

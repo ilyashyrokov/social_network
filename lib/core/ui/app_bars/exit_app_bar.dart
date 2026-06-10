@@ -7,11 +7,13 @@ import 'package:social_network/core/ui/buttons/icon_buttons/app_icon_button.dart
 class ExitAppBar extends StatelessWidget implements PreferredSizeWidget {
   final String title;
   final Widget actionButton;
+  final VoidCallback? onBackClick;
 
   const ExitAppBar({
     super.key,
     required this.title,
     required this.actionButton,
+    this.onBackClick,
   });
 
   @override
@@ -27,7 +29,7 @@ class ExitAppBar extends StatelessWidget implements PreferredSizeWidget {
         padding: const EdgeInsets.only(left: 16.0),
         child: AppIconButton(
           onPressed: () {
-            context.router.pop();
+            onBackClick != null ? onBackClick!() : context.router.pop();
           },
           iconPath: 'assets/icons/arrow.svg',
         ),

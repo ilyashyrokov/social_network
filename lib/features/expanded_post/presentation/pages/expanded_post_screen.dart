@@ -1,4 +1,4 @@
-import 'package:auto_route/annotations.dart';
+import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:social_network/core/theme/app_dimensions.dart';
@@ -64,20 +64,26 @@ class _ExpandedPostScreenState extends State<ExpandedPostScreen> {
         .read<PostsRepository>()
         .toggleLike(widget.id, wasLiked, post: widget.post)
         .catchError((_) {
-      if (mounted) {
-        setState(() {
-          _isLiked = wasLiked;
-          _likesCount += _isLiked ? 1 : -1;
+          if (mounted) {
+            setState(() {
+              _isLiked = wasLiked;
+              _likesCount += _isLiked ? 1 : -1;
+            });
+          }
         });
-      }
-    });
   }
 
   @override
   Widget build(BuildContext context) {
     final colors = context.colors;
     return Scaffold(
-      appBar: ExitAppBar(title: widget.title, actionButton: Container()),
+      appBar: ExitAppBar(
+        title: widget.title,
+        onBackClick: () {
+          context.router.pop({'isLiked': _isLiked, 'likesCount': _likesCount});
+        },
+        actionButton: Container(),
+      ),
       body: SafeArea(
         child: Padding(
           padding: AppDimensions.expandedPostScreenPadding,
