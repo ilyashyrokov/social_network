@@ -23,6 +23,7 @@ class ExpandedPostScreen extends StatefulWidget {
   final int likesCount;
   final bool isLiked;
   final Fragment$PostFields? post;
+  final Function(bool isCurrentlyLiked)? onLikeTap;
 
   const ExpandedPostScreen({
     super.key,
@@ -36,6 +37,7 @@ class ExpandedPostScreen extends StatefulWidget {
     required this.likesCount,
     required this.isLiked,
     this.post,
+    this.onLikeTap,
   });
 
   @override
@@ -54,6 +56,15 @@ class _ExpandedPostScreenState extends State<ExpandedPostScreen> {
   }
 
   void _onLikePressed() {
+    if (widget.onLikeTap != null) {
+      widget.onLikeTap!(_isLiked);
+      setState(() {
+        _isLiked = !_isLiked;
+        _likesCount += _isLiked ? 1 : -1;
+      });
+      return;
+    }
+
     handleLike(
       context: context,
       id: widget.id,

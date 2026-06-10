@@ -68,6 +68,11 @@ class _PostWidgetState extends State<PostWidget> {
   }
 
   void toggleLike() {
+    if (widget.onLikeTap != null) {
+      widget.onLikeTap!(isLiked);
+      return;
+    }
+
     handleLike(
       context: context,
       id: widget.id,
@@ -107,6 +112,7 @@ class _PostWidgetState extends State<PostWidget> {
             likesCount: likesCount,
             isLiked: isLiked,
             post: widget.post,
+            onLikeTap: widget.onLikeTap,
           ),
         );
 
@@ -129,8 +135,8 @@ class _PostWidgetState extends State<PostWidget> {
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
                   Text(
-                    widget.title.length > 25
-                        ? '${widget.title.substring(0, 25)}...'
+                    widget.title.length > 30
+                        ? '${widget.title.substring(0, 30)}...'
                         : widget.title,
                     style: AppTextStyles.body2.copyWith(
                       color: colors.textPrimary,

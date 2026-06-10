@@ -98,6 +98,7 @@ class ExpandedPostRoute extends _i12.PageRouteInfo<ExpandedPostRouteArgs> {
     required int likesCount,
     required bool isLiked,
     _i14.Fragment$PostFields? post,
+    dynamic Function(bool)? onLikeTap,
     List<_i12.PageRouteInfo>? children,
   }) : super(
          ExpandedPostRoute.name,
@@ -113,6 +114,7 @@ class ExpandedPostRoute extends _i12.PageRouteInfo<ExpandedPostRouteArgs> {
            likesCount: likesCount,
            isLiked: isLiked,
            post: post,
+           onLikeTap: onLikeTap,
          ),
          initialChildren: children,
        );
@@ -135,6 +137,7 @@ class ExpandedPostRoute extends _i12.PageRouteInfo<ExpandedPostRouteArgs> {
         likesCount: args.likesCount,
         isLiked: args.isLiked,
         post: args.post,
+        onLikeTap: args.onLikeTap,
       );
     },
   );
@@ -153,6 +156,7 @@ class ExpandedPostRouteArgs {
     required this.likesCount,
     required this.isLiked,
     this.post,
+    this.onLikeTap,
   });
 
   final _i13.Key? key;
@@ -177,9 +181,11 @@ class ExpandedPostRouteArgs {
 
   final _i14.Fragment$PostFields? post;
 
+  final dynamic Function(bool)? onLikeTap;
+
   @override
   String toString() {
-    return 'ExpandedPostRouteArgs{key: $key, id: $id, title: $title, description: $description, date: $date, postPictureUrl: $postPictureUrl, avatarPictureUrl: $avatarPictureUrl, authorDisplayName: $authorDisplayName, likesCount: $likesCount, isLiked: $isLiked, post: $post}';
+    return 'ExpandedPostRouteArgs{key: $key, id: $id, title: $title, description: $description, date: $date, postPictureUrl: $postPictureUrl, avatarPictureUrl: $avatarPictureUrl, authorDisplayName: $authorDisplayName, likesCount: $likesCount, isLiked: $isLiked, post: $post, onLikeTap: $onLikeTap}';
   }
 
   @override
