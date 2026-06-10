@@ -13,6 +13,13 @@ class PostLikeChanged {
   PostLikeChanged({required this.postId, required this.isLiked, this.post});
 }
 
+class PostsPaginationResult {
+  final List<Fragment$PostFields> data;
+  final String? afterCursor;
+
+  PostsPaginationResult({required this.data, this.afterCursor});
+}
+
 class PostsRepository {
   final GraphQLClient _client;
 
@@ -22,7 +29,7 @@ class PostsRepository {
 
   PostsRepository(this._client);
 
-  Future<List<Fragment$PostFields>> getFeed(
+  Future<PostsPaginationResult> getFeed(
     Input$FindPostsRequest input,
   ) async {
     final result = await _client.query(
@@ -33,7 +40,10 @@ class PostsRepository {
       ),
     );
     if (result.hasException) throw result.exception!;
-    return result.parsedData?.posts.data ?? [];
+    return PostsPaginationResult(
+      data: result.parsedData?.posts.data ?? [],
+      afterCursor: result.parsedData?.posts.pageInfo?.afterCursor,
+    );
   }
 
   Future<List<Fragment$PostFields>> getMyPosts(

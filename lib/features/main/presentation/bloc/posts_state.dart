@@ -8,6 +8,7 @@ class PostsState {
   final String? errorMessage;
   final Enum$PostFilterType filterType;
   final bool hasReachedMax;
+  final String? nextCursor;
 
   PostsState({
     this.status = PostsStatus.initial,
@@ -15,6 +16,7 @@ class PostsState {
     this.errorMessage,
     this.filterType = Enum$PostFilterType.NEW,
     this.hasReachedMax = false,
+    this.nextCursor,
   });
 
   PostsState copyWith({
@@ -23,6 +25,7 @@ class PostsState {
     String? errorMessage,
     Enum$PostFilterType? filterType,
     bool? hasReachedMax,
+    String? nextCursor,
   }) {
     return PostsState(
       status: status ?? this.status,
@@ -30,6 +33,7 @@ class PostsState {
       errorMessage: errorMessage ?? this.errorMessage,
       filterType: filterType ?? this.filterType,
       hasReachedMax: hasReachedMax ?? this.hasReachedMax,
+      nextCursor: nextCursor ?? this.nextCursor,
     );
   }
 }

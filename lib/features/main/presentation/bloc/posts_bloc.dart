@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:bloc_concurrency/bloc_concurrency.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../../../core/data/posts.graphql.dart';
@@ -13,7 +14,7 @@ class PostsBloc extends Bloc<PostsEvent, PostsState> {
   final PostsRepository _postsRepository;
 
   PostsBloc(this._postsRepository) : super(PostsState()) {
-    on<PostsFetchRequested>(_onPostsFetchRequested);
+    on<PostsFetchRequested>(_onPostsFetchRequested, transformer: droppable());
     on<PostLikeToggled>(_onPostLikeToggled);
   }
 
@@ -21,51 +22,39 @@ class PostsBloc extends Bloc<PostsEvent, PostsState> {
     PostsFetchRequested event,
     Emitter<PostsState> emit,
   ) async {
-    if (event.isRefresh) {
-      emit(
-        state.copyWith(
-          status: PostsStatus.loading,
-          filterType: event.filterType,
-          posts: [],
-          hasReachedMax: false,
-        ),
-      );
-    } else if (state.hasReachedMax && state.filterType == event.filterType) {
-      return;
-    }
+    if (state.status == PostsStatus.loading) return;
 
-    if (state.status == PostsStatus.initial ||
-        event.isRefresh ||
-        state.filterType != event.filterType) {
-      emit(
-        state.copyWith(
-          status: PostsStatus.loading,
-          filterType: event.filterType,
-        ),
-      );
-    }
+    final isRefresh = event.isRefresh || state.filterType != event.filterType;
+
+    if (!isRefresh && state.hasReachedMax) return;
+
+    emit(
+      state.copyWith(
+        status: PostsStatus.loading,
+        filterType: event.filterType,
+        posts: isRefresh ? [] : state.posts,
+        hasReachedMax: isRefresh ? false : state.hasReachedMax,
+        nextCursor: isRefresh ? null : state.nextCursor,
+      ),
+    );
 
     try {
-      final posts = await _postsRepository.getFeed(
+      final result = await _postsRepository.getFeed(
         Input$FindPostsRequest(
           type: event.filterType,
           limit: 10,
-          afterCursor: event.isRefresh || state.filterType != event.filterType
-              ? null
-              : (state.posts.isNotEmpty ? state.posts.last.id : null),
+          afterCursor: isRefresh ? null : state.nextCursor,
         ),
       );
 
-      final currentPosts =
-          event.isRefresh || state.filterType != event.filterType
-          ? <Fragment$PostFields>[]
-          : List<Fragment$PostFields>.from(state.posts);
+      if (state.filterType != event.filterType) return;
 
       emit(
         state.copyWith(
           status: PostsStatus.success,
-          posts: currentPosts..addAll(posts),
-          hasReachedMax: posts.length < 10,
+          posts: isRefresh ? result.data : [...state.posts, ...result.data],
+          hasReachedMax: result.afterCursor == null,
+          nextCursor: result.afterCursor,
         ),
       );
     } catch (e) {
