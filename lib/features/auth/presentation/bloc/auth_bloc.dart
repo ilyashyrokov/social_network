@@ -18,13 +18,10 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
           if (user != null) {
             emit(AuthAuthenticated(token, user: user));
           } else {
-            // Если токен есть, но пользователя получить не удалось (например, токен невалиден)
             await repository.logout();
             emit(AuthUnauthenticated());
           }
         } catch (e) {
-          // В случае ошибки сети можно либо оставить AuthAuthenticated (если токен просто не проверился),
-          // либо выкинуть на логин. Для надежности при "invalid token" лучше выкинуть.
           await repository.logout();
           emit(AuthUnauthenticated());
         }

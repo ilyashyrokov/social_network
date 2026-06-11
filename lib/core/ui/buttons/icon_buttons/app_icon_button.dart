@@ -67,8 +67,7 @@ class _AppIconButtonState extends State<AppIconButton> {
       onPressed: handlePress,
       padding: EdgeInsets.zero,
 
-      // Нормальная область нажатия
-      constraints: const BoxConstraints(minWidth: 40, minHeight: 40),
+      constraints: const BoxConstraints(minWidth: 28, minHeight: 28),
 
       style: IconButton.styleFrom(
         tapTargetSize: MaterialTapTargetSize.shrinkWrap,
@@ -79,7 +78,6 @@ class _AppIconButtonState extends State<AppIconButton> {
         width: widget.size ?? 20,
         height: widget.size ?? 20,
 
-        // ВАЖНО: применение цвета к SVG
         colorFilter: ColorFilter.mode(getCurrentColor(), BlendMode.srcIn),
       ),
     );

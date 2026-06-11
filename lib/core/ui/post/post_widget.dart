@@ -113,26 +113,29 @@ class _PostWidgetState extends State<PostWidget> {
       },
       child: Container(
         color: colors.bgSecondary,
-        padding: const EdgeInsets.fromLTRB(24, 20, 24, 32),
+        padding: const EdgeInsets.fromLTRB(24, 24, 24, 32),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              children: [
-                Text(
-                  widget.title,
-                  style: AppTextStyles.body2.copyWith(
-                    color: colors.textPrimary,
+            Padding(
+              padding: const EdgeInsets.only(top: 2, bottom: 1),
+              child: Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  Text(
+                    widget.title,
+                    style: AppTextStyles.body2.copyWith(
+                      color: colors.textPrimary,
+                    ),
                   ),
-                ),
-                Text(
-                  widget.date,
-                  style: AppTextStyles.body6.copyWith(
-                    color: colors.textSecondary,
+                  Text(
+                    widget.date,
+                    style: AppTextStyles.body6.copyWith(
+                      color: colors.textSecondary,
+                    ),
                   ),
-                ),
-              ],
+                ],
+              ),
             ),
             const SizedBox(height: 12),
             ClipRRect(
@@ -175,14 +178,14 @@ class _PostWidgetState extends State<PostWidget> {
                       color: isLiked ? colors.iconAccent : colors.iconSecondary,
                       pressedColor: colors.iconAccent,
                     ),
-                    const SizedBox(width: 8),
+                    const SizedBox(width: 4),
                     Text(
                       likesCount.toString(),
                       style: AppTextStyles.body6.copyWith(
                         color: colors.iconSecondary,
                       ),
                     ),
-                    const SizedBox(width: 16),
+                    const SizedBox(width: 12),
                     AppIconButton(
                       onPressed: () {
                         sharePost(widget.title);

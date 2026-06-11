@@ -75,9 +75,15 @@ class _AddPostViewState extends State<AddPostView> {
         if (state is AddPostSuccess) {
           context.router.pop(true);
         } else if (state is AddPostFailure) {
+          final message =
+              state.message.contains(
+                'description must be longer than or equal to 40 characters',
+              )
+              ? 'Description is too short'
+              : state.message;
           ScaffoldMessenger.of(
             context,
-          ).showSnackBar(SnackBar(content: Text(state.message)));
+          ).showSnackBar(SnackBar(content: Text(message)));
         }
       },
       child: Scaffold(

@@ -260,9 +260,9 @@ class _ProfileScreenState extends State<ProfileScreen> {
                   const SizedBox(height: 16),
                   AppRadioSelector<Enum$GenderType?>(
                     value1: Enum$GenderType.MALE,
-                    label1: 'Мужской',
+                    label1: 'Male',
                     value2: Enum$GenderType.FEMALE,
-                    label2: 'Женский',
+                    label2: 'Female',
                     groupValue: _selectedGender,
                     onChanged: (val) {
                       setState(() => _selectedGender = val);

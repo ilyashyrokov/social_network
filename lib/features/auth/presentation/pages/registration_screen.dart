@@ -55,9 +55,12 @@ class _RegistrationScreenState extends State<RegistrationScreen> {
         if (state is AuthRegistered) {
           context.router.replaceAll([const CongratulationsRoute()]);
         } else if (state is AuthFailure) {
+          final message = state.message.contains('password too weak')
+              ? 'Password is too weak'
+              : state.message;
           ScaffoldMessenger.of(
             context,
-          ).showSnackBar(SnackBar(content: Text(state.message)));
+          ).showSnackBar(SnackBar(content: Text(message)));
         }
       },
       child: Scaffold(
