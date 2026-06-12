@@ -7,12 +7,15 @@ import 'package:social_network/core/ui/app_bars/navigation_app_bar.dart';
 import 'package:social_network/core/ui/drawer/app_drawer.dart';
 import 'package:social_network/features/auth/presentation/bloc/auth_bloc.dart';
 
+import '../../../../core/theme/app_theme_colors.dart';
+
 @RoutePage()
 class AppScreen extends StatelessWidget {
   const AppScreen({super.key});
 
   @override
   Widget build(BuildContext context) {
+    final colors = context.colors;
     final List<String> titles = ['Main', 'Favorites', 'My posts'];
     final List<PageRouteInfo> routes = [
       MainRoute(),
@@ -52,6 +55,7 @@ class AppScreen extends StatelessWidget {
                 : titles[activeIndex];
 
             return Scaffold(
+              backgroundColor: colors.bgPrimary,
               drawer: AppDrawer(
                 name: firstName ?? 'Name',
                 surname: lastName ?? 'Surname',
@@ -66,12 +70,22 @@ class AppScreen extends StatelessWidget {
                 ),
               ),
               body: SafeArea(
-                child: Padding(padding: EdgeInsets.only(top: 20), child: child),
+                child: Container(
+                  width: double.infinity,
+                  height: double.infinity,
+                  color: colors.bgPrimary,
+                  child: Padding(
+                    padding: const EdgeInsets.only(top: 20),
+                    child: child,
+                  ),
+                ),
               ),
               bottomNavigationBar: NavigationAppBar(
                 currentIndex: activeIndex,
                 onTap: (index) {
-                  context.router.replace(routes[index]);
+                  if (index != activeIndex) {
+                    context.router.replace(routes[index]);
+                  }
                 },
               ),
             );

@@ -26,15 +26,18 @@ class AppRouter extends RootStackRouter {
         CustomRoute(
           page: MainRoute.page,
           transitionsBuilder: TransitionsBuilders.noTransition,
+          duration: Duration(milliseconds: 0),
           initial: true,
         ),
         CustomRoute(
           page: FavoritesRoute.page,
           transitionsBuilder: TransitionsBuilders.noTransition,
+          duration: Duration(milliseconds: 0),
         ),
         CustomRoute(
           page: MyPostsRoute.page,
           transitionsBuilder: TransitionsBuilders.noTransition,
+          duration: Duration(milliseconds: 0),
         ),
       ],
     ),
