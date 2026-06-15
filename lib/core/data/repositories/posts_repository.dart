@@ -35,6 +35,7 @@ class PostsRepository {
       QueryOptions(
         document: documentNodeQueryGetPosts,
         variables: Variables$Query$GetPosts(input: input).toJson(),
+        fetchPolicy: FetchPolicy.networkOnly,
         parserFn: (data) => Query$GetPosts.fromJson(data),
       ),
     );

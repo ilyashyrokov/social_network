@@ -24,11 +24,10 @@ class AddPostScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return BlocProvider(
-      create: (context) =>
-          AddPostBloc(
-            context.read<PostsRepository>(),
-            context.read<S3Repository>(),
-          ),
+      create: (context) => AddPostBloc(
+        context.read<PostsRepository>(),
+        context.read<S3Repository>(),
+      ),
       child: const AddPostView(),
     );
   }
@@ -96,10 +95,10 @@ class _AddPostViewState extends State<AddPostView> {
   }
 
   String _getErrorMessage(String message) {
-    if (message.contains(
-      'description must be longer than or equal to 40 characters',
-    )) {
+    if (message.contains('description must be longer than or equal to')) {
       return 'Description is too short';
+    } else if (message.contains('title must be shorter than or equal to')) {
+      return 'Title is too long';
     }
     return message;
   }
