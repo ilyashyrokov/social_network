@@ -5,19 +5,33 @@ import 'package:image_picker/image_picker.dart';
 import 'package:social_network/core/theme/app_text_styles.dart';
 import 'package:social_network/core/theme/app_theme_colors.dart';
 
+final _picker = ImagePicker();
+bool _isPickerShowing = false;
+
 void showImageActionSheet(
   BuildContext context, {
   required void Function(File file) onImagePicked,
   VoidCallback? onDelete,
   bool showDelete = false,
 }) {
-  final colors = context.colors;
-  final picker = ImagePicker();
+  if (_isPickerShowing) return;
+  _isPickerShowing = true;
 
-  Future<void> pickImage(ImageSource source) async {
-    final XFile? image = await picker.pickImage(source: source);
-    if (image != null) {
-      onImagePicked(File(image.path));
+  final colors = context.colors;
+
+  Future<void> pickImage(ImageSource source, BuildContext dialogContext) async {
+    try {
+      final XFile? image = await _picker.pickImage(source: source);
+      if (dialogContext.mounted) {
+        Navigator.pop(dialogContext);
+      }
+      if (image != null) {
+        onImagePicked(File(image.path));
+      }
+    } catch (e) {
+      if (dialogContext.mounted) {
+        Navigator.pop(dialogContext);
+      }
     }
   }
 
@@ -42,19 +56,13 @@ void showImageActionSheet(
                   _ActionTile(
                     title: 'Take a photo',
                     textColor: colors.textAccent,
-                    onTap: () {
-                      Navigator.pop(dialogContext);
-                      pickImage(ImageSource.camera);
-                    },
+                    onTap: () => pickImage(ImageSource.camera, dialogContext),
                   ),
                   _Separator(color: colors.borderDefault),
                   _ActionTile(
                     title: 'Choose from the library',
                     textColor: colors.textAccent,
-                    onTap: () {
-                      Navigator.pop(dialogContext);
-                      pickImage(ImageSource.gallery);
-                    },
+                    onTap: () => pickImage(ImageSource.gallery, dialogContext),
                   ),
                   if (showDelete && onDelete != null) ...[
                     _Separator(color: colors.borderDefault),
@@ -88,7 +96,7 @@ void showImageActionSheet(
         ),
       ),
     ),
-  );
+  ).then((_) => _isPickerShowing = false);
 }
 
 class _ActionTile extends StatelessWidget {

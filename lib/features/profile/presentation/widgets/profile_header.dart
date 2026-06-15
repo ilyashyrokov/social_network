@@ -3,20 +3,17 @@ import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:social_network/core/ui/avatar/app_avatar.dart';
 import 'package:social_network/core/ui/buttons/icon_buttons/round_icon_buttons/round_icon_button.dart';
-import 'package:social_network/core/utils/show_image_action_sheet.dart';
 
 class ProfileHeader extends StatelessWidget {
   final File? selectedImage;
   final String? avatarUrl;
-  final VoidCallback onImageSelected;
-  final VoidCallback onImageDeleted;
+  final VoidCallback onCameraTap;
 
   const ProfileHeader({
     super.key,
     this.selectedImage,
     this.avatarUrl,
-    required this.onImageSelected,
-    required this.onImageDeleted,
+    required this.onCameraTap,
   });
 
   @override
@@ -45,12 +42,7 @@ class ProfileHeader extends StatelessWidget {
               iconPath: 'assets/icons/camera.svg',
               size: 38,
               iconSize: 22,
-              onPressed: () => showImageActionSheet(
-                context,
-                onImagePicked: (file) => onImageSelected(),
-                showDelete: true,
-                onDelete: onImageDeleted,
-              ),
+              onPressed: onCameraTap,
             ),
           ),
         ],

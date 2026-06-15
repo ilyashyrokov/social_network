@@ -102,6 +102,18 @@ class _ProfileScreenState extends State<ProfileScreen> with ProfileFormMixin {
     context.read<ProfileBloc>().add(ProfileUpdateRequested(request));
   }
 
+  void _showImagePicker() {
+    showImageActionSheet(
+      context,
+      onImagePicked: (file) => setState(() => selectedImage = file),
+      showDelete: selectedImage != null || initialAvatarUrl != null,
+      onDelete: () => setState(() {
+        selectedImage = null;
+        initialAvatarUrl = null;
+      }),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     return BlocListener<ProfileBloc, ProfileState>(
@@ -143,20 +155,7 @@ class _ProfileScreenState extends State<ProfileScreen> with ProfileFormMixin {
                   ProfileHeader(
                     selectedImage: selectedImage,
                     avatarUrl: initialAvatarUrl,
-                    onImageSelected: () => showImageActionSheet(
-                      context,
-                      onImagePicked: (file) =>
-                          setState(() => selectedImage = file),
-                      showDelete: true,
-                      onDelete: () => setState(() {
-                        selectedImage = null;
-                        initialAvatarUrl = null;
-                      }),
-                    ),
-                    onImageDeleted: () => setState(() {
-                      selectedImage = null;
-                      initialAvatarUrl = null;
-                    }),
+                    onCameraTap: _showImagePicker,
                   ),
                   const SizedBox(height: 32),
                   PersonalInfoSection(
