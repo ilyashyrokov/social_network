@@ -132,14 +132,15 @@ class _PostWidgetState extends State<PostWidget> {
             Padding(
               padding: const EdgeInsets.only(top: 2, bottom: 1),
               child: Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
-                  Text(
-                    widget.title.length > 30
-                        ? '${widget.title.substring(0, 30)}...'
-                        : widget.title,
-                    style: AppTextStyles.body2.copyWith(
-                      color: colors.textPrimary,
+                  Expanded(
+                    child: Text(
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      widget.title,
+                      style: AppTextStyles.body2.copyWith(
+                        color: colors.textPrimary,
+                      ),
                     ),
                   ),
                   Text(
