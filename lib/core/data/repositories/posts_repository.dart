@@ -8,9 +8,8 @@ import '../posts.graphql.dart';
 class PostLikeChanged {
   final String postId;
   final bool isLiked;
-  final Fragment$PostFields? post;
 
-  PostLikeChanged({required this.postId, required this.isLiked, this.post});
+  PostLikeChanged({required this.postId, required this.isLiked});
 }
 
 class PostsPaginationResult {
@@ -90,11 +89,10 @@ class PostsRepository {
 
   Future<void> toggleLike(
     String id,
-    bool wasLiked, {
-    Fragment$PostFields? post,
-  }) async {
+    bool wasLiked,
+  ) async {
     _likeChangeController.add(
-      PostLikeChanged(postId: id, isLiked: !wasLiked, post: post),
+      PostLikeChanged(postId: id, isLiked: !wasLiked),
     );
 
     final options = MutationOptions(
@@ -109,7 +107,7 @@ class PostsRepository {
     final result = await _client.mutate(options);
     if (result.hasException) {
       _likeChangeController.add(
-        PostLikeChanged(postId: id, isLiked: wasLiked, post: post),
+        PostLikeChanged(postId: id, isLiked: wasLiked),
       );
       throw result.exception!;
     }

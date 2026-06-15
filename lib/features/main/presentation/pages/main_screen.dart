@@ -82,7 +82,10 @@ class _MainViewState extends State<MainView> {
                       ? Enum$PostFilterType.NEW
                       : Enum$PostFilterType.TOP;
                   context.read<PostsBloc>().add(
-                    PostsFetchRequested(filterType: filterType, isRefresh: true),
+                    PostsFetchRequested(
+                      filterType: filterType,
+                      isRefresh: true,
+                    ),
                   );
                 },
               ),
@@ -98,7 +101,8 @@ class _MainViewState extends State<MainView> {
                   return const Center(child: CircularProgressIndicator());
                 }
 
-                if (state.status == PostsStatus.failure && state.posts.isEmpty) {
+                if (state.status == PostsStatus.failure &&
+                    state.posts.isEmpty) {
                   return Center(child: Text(state.errorMessage ?? 'Error'));
                 }
 
@@ -145,7 +149,6 @@ class _MainViewState extends State<MainView> {
                             PostLikeToggled(
                               postId: post.id,
                               wasLiked: wasLiked,
-                              post: post,
                             ),
                           );
                         },

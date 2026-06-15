@@ -8,7 +8,6 @@ import 'package:social_network/core/ui/avatar/app_avatar.dart';
 import 'package:social_network/core/ui/buttons/icon_buttons/app_icon_button.dart';
 import 'package:social_network/core/utils/share_post.dart';
 
-import '../../../../core/data/posts.graphql.dart';
 import '../../../../core/utils/like_handler.dart';
 
 @RoutePage()
@@ -22,7 +21,6 @@ class ExpandedPostScreen extends StatefulWidget {
   final String authorDisplayName;
   final int likesCount;
   final bool isLiked;
-  final Fragment$PostFields? post;
   final Function(bool isCurrentlyLiked)? onLikeTap;
 
   const ExpandedPostScreen({
@@ -36,7 +34,6 @@ class ExpandedPostScreen extends StatefulWidget {
     required this.authorDisplayName,
     required this.likesCount,
     required this.isLiked,
-    this.post,
     this.onLikeTap,
   });
 
@@ -70,7 +67,6 @@ class _ExpandedPostScreenState extends State<ExpandedPostScreen> {
       id: widget.id,
       currentIsLiked: _isLiked,
       currentLikesCount: _likesCount,
-      post: widget.post,
       onUpdate: (newIsLiked, newLikesCount) {
         if (mounted) {
           setState(() {

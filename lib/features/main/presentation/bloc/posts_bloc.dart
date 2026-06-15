@@ -83,6 +83,6 @@ class PostsBloc extends Bloc<PostsEvent, PostsState> {
 
     emit(state.copyWith(posts: updatedPosts));
 
-    _postsRepository.toggleLike(event.postId, event.wasLiked, post: event.post);
+    _postsRepository.toggleLike(event.postId, event.wasLiked);
   }
 }

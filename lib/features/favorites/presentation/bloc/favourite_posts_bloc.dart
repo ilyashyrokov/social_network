@@ -46,17 +46,14 @@ class FavouritePostsBloc
 
       if (!event.isLiked) {
         updatedPosts.removeWhere((post) => post.id == event.postId);
-        emit(FavouritePostsLoadSuccess(updatedPosts));
       } else {
         final index = updatedPosts.indexWhere((p) => p.id == event.postId);
 
         if (index != -1) {
           updatedPosts[index] = _updatePostFields(updatedPosts[index], true);
-        } else if (event.post != null) {
-          updatedPosts.insert(0, _updatePostFields(event.post!, true));
         }
-        emit(FavouritePostsLoadSuccess(updatedPosts));
       }
+      emit(FavouritePostsLoadSuccess(updatedPosts));
     }
   }
 

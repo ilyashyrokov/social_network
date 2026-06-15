@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:social_network/core/data/posts.graphql.dart';
 import 'package:social_network/core/data/repositories/posts_repository.dart';
 
 void handleLike({
@@ -8,7 +7,6 @@ void handleLike({
   required String id,
   required bool currentIsLiked,
   required int currentLikesCount,
-  required Fragment$PostFields? post,
   required Function(bool newIsLiked, int newLikesCount) onUpdate,
 }) {
   final wasLiked = currentIsLiked;
@@ -21,7 +19,7 @@ void handleLike({
 
   context
       .read<PostsRepository>()
-      .toggleLike(id, wasLiked, post: post)
+      .toggleLike(id, wasLiked)
       .catchError((_) {
         onUpdate(wasLiked, currentLikesCount);
       });

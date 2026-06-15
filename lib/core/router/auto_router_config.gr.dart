@@ -11,7 +11,6 @@
 // ignore_for_file: no_leading_underscores_for_library_prefixes
 import 'package:auto_route/auto_route.dart' as _i12;
 import 'package:flutter/material.dart' as _i13;
-import 'package:social_network/core/data/posts.graphql.dart' as _i14;
 import 'package:social_network/features/add_post/presentation/pages/add_post_screen.dart'
     as _i1;
 import 'package:social_network/features/app_screen/presentation/pages/app_screen.dart'
@@ -97,7 +96,6 @@ class ExpandedPostRoute extends _i12.PageRouteInfo<ExpandedPostRouteArgs> {
     required String authorDisplayName,
     required int likesCount,
     required bool isLiked,
-    _i14.Fragment$PostFields? post,
     dynamic Function(bool)? onLikeTap,
     List<_i12.PageRouteInfo>? children,
   }) : super(
@@ -113,7 +111,6 @@ class ExpandedPostRoute extends _i12.PageRouteInfo<ExpandedPostRouteArgs> {
            authorDisplayName: authorDisplayName,
            likesCount: likesCount,
            isLiked: isLiked,
-           post: post,
            onLikeTap: onLikeTap,
          ),
          initialChildren: children,
@@ -136,7 +133,6 @@ class ExpandedPostRoute extends _i12.PageRouteInfo<ExpandedPostRouteArgs> {
         authorDisplayName: args.authorDisplayName,
         likesCount: args.likesCount,
         isLiked: args.isLiked,
-        post: args.post,
         onLikeTap: args.onLikeTap,
       );
     },
@@ -155,7 +151,6 @@ class ExpandedPostRouteArgs {
     required this.authorDisplayName,
     required this.likesCount,
     required this.isLiked,
-    this.post,
     this.onLikeTap,
   });
 
@@ -179,13 +174,11 @@ class ExpandedPostRouteArgs {
 
   final bool isLiked;
 
-  final _i14.Fragment$PostFields? post;
-
   final dynamic Function(bool)? onLikeTap;
 
   @override
   String toString() {
-    return 'ExpandedPostRouteArgs{key: $key, id: $id, title: $title, description: $description, date: $date, postPictureUrl: $postPictureUrl, avatarPictureUrl: $avatarPictureUrl, authorDisplayName: $authorDisplayName, likesCount: $likesCount, isLiked: $isLiked, post: $post, onLikeTap: $onLikeTap}';
+    return 'ExpandedPostRouteArgs{key: $key, id: $id, title: $title, description: $description, date: $date, postPictureUrl: $postPictureUrl, avatarPictureUrl: $avatarPictureUrl, authorDisplayName: $authorDisplayName, likesCount: $likesCount, isLiked: $isLiked, onLikeTap: $onLikeTap}';
   }
 
   @override
@@ -201,8 +194,7 @@ class ExpandedPostRouteArgs {
         avatarPictureUrl == other.avatarPictureUrl &&
         authorDisplayName == other.authorDisplayName &&
         likesCount == other.likesCount &&
-        isLiked == other.isLiked &&
-        post == other.post;
+        isLiked == other.isLiked;
   }
 
   @override
@@ -216,8 +208,7 @@ class ExpandedPostRouteArgs {
       avatarPictureUrl.hashCode ^
       authorDisplayName.hashCode ^
       likesCount.hashCode ^
-      isLiked.hashCode ^
-      post.hashCode;
+      isLiked.hashCode;
 }
 
 /// generated route for

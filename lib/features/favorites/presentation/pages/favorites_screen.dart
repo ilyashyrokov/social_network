@@ -88,13 +88,11 @@ class _FavoritesScreenState extends State<FavoritesScreen> {
                           FavouritePostToggled(
                             postId: post.id,
                             isLiked: !wasLiked,
-                            post: post,
                           ),
                         );
                         context.read<PostsRepository>().toggleLike(
                           post.id,
                           wasLiked,
-                          post: post,
                         );
                       },
                     );

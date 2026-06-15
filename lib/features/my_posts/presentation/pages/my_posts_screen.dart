@@ -63,7 +63,6 @@ class MyPostsScreen extends StatelessWidget {
                         context.read<PostsRepository>().toggleLike(
                           post.id,
                           wasLiked,
-                          post: post,
                         );
                       },
                     ),
