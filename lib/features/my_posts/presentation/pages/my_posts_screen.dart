@@ -60,9 +60,8 @@ class MyPostsScreen extends StatelessWidget {
                       likesCount: post.likesCount.toInt(),
                       isLiked: post.isLiked,
                       onLikeTap: (wasLiked) {
-                        context.read<PostsRepository>().toggleLike(
-                          post.id,
-                          wasLiked,
+                        context.read<MyPostsBloc>().add(
+                          MyPostToggled(postId: post.id, isLiked: !wasLiked),
                         );
                       },
                     ),
@@ -80,7 +79,7 @@ class MyPostsScreen extends StatelessWidget {
           },
         ),
         floatingActionButton: Padding(
-          padding: EdgeInsetsGeometry.only(bottom: 16, right: 3),
+          padding: const EdgeInsets.only(bottom: 16, right: 3),
           child: Builder(
             builder: (context) => RoundIconButton(
               size: 56,

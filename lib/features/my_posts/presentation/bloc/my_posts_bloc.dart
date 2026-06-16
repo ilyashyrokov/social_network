@@ -39,17 +39,19 @@ class MyPostsBloc extends Bloc<MyPostsEvent, MyPostsState> {
     if (currentState is MyPostsLoadSuccess) {
       final updatedPosts = currentState.posts.map((post) {
         if (post.id == event.postId) {
+          if (post.isLiked == event.isLiked) return post;
+
           final double currentLikes = post.likesCount;
           final double newLikesCount = event.isLiked
               ? currentLikes + 1
-              : currentLikes - 1;
+              : (currentLikes > 0 ? currentLikes - 1 : 0);
 
           return Fragment$PostFields(
             id: post.id,
             title: post.title,
             description: post.description,
             mediaUrl: post.mediaUrl,
-            likesCount: newLikesCount < 0 ? 0 : newLikesCount,
+            likesCount: newLikesCount,
             isLiked: event.isLiked,
             createdAt: post.createdAt,
             author: post.author,
@@ -59,6 +61,8 @@ class MyPostsBloc extends Bloc<MyPostsEvent, MyPostsState> {
         return post;
       }).toList();
       emit(MyPostsLoadSuccess(updatedPosts));
+
+      _postsRepository.toggleLike(event.postId, !event.isLiked);
     }
   }
 
