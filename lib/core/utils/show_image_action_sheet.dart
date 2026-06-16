@@ -1,12 +1,21 @@
 import 'dart:io';
 
 import 'package:flutter/cupertino.dart';
+import 'package:image_cropper/image_cropper.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:social_network/core/theme/app_text_styles.dart';
 import 'package:social_network/core/theme/app_theme_colors.dart';
 
 final _picker = ImagePicker();
 bool _isPickerShowing = false;
+
+class CropAspectRatioPresetCustom implements CropAspectRatioPresetData {
+  @override
+  (int, int)? get data => (2, 3);
+
+  @override
+  String get name => '2x3 (customized)';
+}
 
 void showImageActionSheet(
   BuildContext context, {
@@ -19,6 +28,33 @@ void showImageActionSheet(
 
   final colors = context.colors;
 
+  Future<void> cropImage(String sourcePath) async {
+    final croppedFile = await ImageCropper().cropImage(
+      sourcePath: sourcePath,
+      uiSettings: [
+        AndroidUiSettings(
+          aspectRatioPresets: [
+            CropAspectRatioPreset.original,
+            CropAspectRatioPreset.square,
+            CropAspectRatioPresetCustom(),
+          ],
+        ),
+        IOSUiSettings(
+          title: 'Cropper',
+          aspectRatioPresets: [
+            CropAspectRatioPreset.original,
+            CropAspectRatioPreset.square,
+            CropAspectRatioPresetCustom(),
+          ],
+        ),
+      ],
+    );
+
+    if (croppedFile != null) {
+      onImagePicked(File(croppedFile.path));
+    }
+  }
+
   Future<void> pickImage(ImageSource source, BuildContext dialogContext) async {
     try {
       final XFile? image = await _picker.pickImage(source: source);
@@ -26,7 +62,7 @@ void showImageActionSheet(
         Navigator.pop(dialogContext);
       }
       if (image != null) {
-        onImagePicked(File(image.path));
+        await cropImage(image.path);
       }
     } catch (e) {
       if (dialogContext.mounted) {
