@@ -1,86 +1,95 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:social_network/core/data/repositories/posts_repository.dart';
+import 'package:social_network/core/data/repositories/s3_repository.dart';
+import 'package:social_network/core/network/graphql_client.dart';
+import 'package:social_network/core/router/auto_router_config.dart';
+import 'package:social_network/core/router/auto_router_config.gr.dart';
+import 'package:social_network/core/theme/app_theme.dart';
+import 'package:social_network/core/theme/bloc/theme_state.dart';
+import 'package:social_network/features/auth/presentation/bloc/auth_bloc.dart';
+import 'package:social_network/features/profile/data/repositories/profile_repository.dart';
+import 'package:social_network/features/profile/presentation/bloc/profile_bloc.dart';
 
-class SocialNetwork extends StatelessWidget {
-  const SocialNetwork({super.key});
+import 'core/theme/bloc/theme_bloc.dart';
+import 'features/auth/data/repositories/auth_repository.dart';
 
-  @override
-  Widget build(BuildContext context) {
-    return MaterialApp(
-      title: 'Flutter Demo',
-      theme: ThemeData(
-        colorScheme: .fromSeed(seedColor: Colors.deepPurple),
-      ),
-      home: const MyHomePage(title: 'Flutter Demo Home Page'),
-    );
-  }
-}
+class SocialNetwork extends StatefulWidget {
+  final ThemeMode initialThemeMode;
 
-class MyHomePage extends StatefulWidget {
-  const MyHomePage({super.key, required this.title});
-
-  // This widget is the home page of your application. It is stateful, meaning
-  // that it has a State object (defined below) that contains fields that affect
-  // how it looks.
-
-  // This class is the configuration for the state. It holds the values (in this
-  // case the title) provided by the parent (in this case the App widget) and
-  // used by the build method of the State. Fields in a Widget subclass are
-  // always marked "final".
-
-  final String title;
+  const SocialNetwork({super.key, required this.initialThemeMode});
 
   @override
-  State<MyHomePage> createState() => _MyHomePageState();
+  State<SocialNetwork> createState() => _SocialNetworkState();
 }
 
-class _MyHomePageState extends State<MyHomePage> {
-  int _counter = 0;
+class _SocialNetworkState extends State<SocialNetwork> {
+  late final AuthRepository _authRepository;
+  late final ProfileRepository _profileRepository;
+  late final S3Repository _s3Repository;
+  late final AppRouter _appRouter;
 
-  void _incrementCounter() {
-    setState(() {
-      // This call to setState tells the Flutter framework that something has
-      // changed in this State, which causes it to rerun the build method below
-      // so that the display can reflect the updated values. If we changed
-      // _counter without calling setState(), then the build method would not be
-      // called again, and so nothing would appear to happen.
-      _counter++;
-    });
+  @override
+  void initState() {
+    super.initState();
+    _authRepository = AuthRepository(GraphqlClient.client);
+    _profileRepository = ProfileRepository(GraphqlClient.client);
+    _s3Repository = S3Repository();
+    _appRouter = AppRouter(_authRepository);
   }
 
   @override
   Widget build(BuildContext context) {
-    // This method is rerun every time setState is called, for instance as done
-    // by the _incrementCounter method above.
-    //
-    // The Flutter framework has been optimized to make rerunning build methods
-    // fast, so that you can just rebuild anything that needs updating rather
-    // than having to individually change instances of widgets.
-    return Scaffold(
-      appBar: AppBar(
-        // TRY THIS: Try changing the color here to a specific color (to
-        // Colors.amber, perhaps?) and trigger a hot reload to see the AppBar
-        // change color while the other colors stay the same.
-        backgroundColor: Theme.of(context).colorScheme.inversePrimary,
-        // Here we take the value from the MyHomePage object that was created by
-        // the App.build method, and use it to set our appbar title.
-        title: Text(widget.title),
-      ),
-      body: Center(
-        child: Column(
-          mainAxisAlignment: .center,
-          children: [
-            const Text('You have pushed the button this many times:'),
-            Text(
-              '$_counter',
-              style: Theme.of(context).textTheme.headlineMedium,
-            ),
-          ],
+    return MultiRepositoryProvider(
+      providers: [
+        RepositoryProvider.value(value: _authRepository),
+        RepositoryProvider.value(value: _profileRepository),
+        RepositoryProvider.value(value: _s3Repository),
+        RepositoryProvider(
+          create: (context) => PostsRepository(GraphqlClient.client),
         ),
-      ),
-      floatingActionButton: FloatingActionButton(
-        onPressed: _incrementCounter,
-        tooltip: 'Increment',
-        child: const Icon(Icons.add),
+      ],
+      child: MultiBlocProvider(
+        providers: [
+          BlocProvider(
+            create: (context) =>
+                AuthBloc(_authRepository)..add(AuthCheckStatusRequested()),
+          ),
+          BlocProvider(
+            create: (context) => ProfileBloc(_profileRepository, _s3Repository),
+          ),
+          BlocProvider(create: (context) => ThemeBloc(widget.initialThemeMode)),
+        ],
+        child: BlocListener<AuthBloc, AuthState>(
+          listener: (context, state) {
+            final currentRoute = _appRouter.current.name;
+
+            if (state is AuthAuthenticated) {
+              if (currentRoute == LoginRoute.name ||
+                  currentRoute == RegistrationRoute.name ||
+                  currentRoute == Onboardingscreen.name) {
+                _appRouter.replaceAll([const AppRoute()]);
+              }
+            } else if (state is AuthUnauthenticated) {
+              if (currentRoute != LoginRoute.name &&
+                  currentRoute != Onboardingscreen.name) {
+                _appRouter.replaceAll([const LoginRoute()]);
+              }
+            }
+          },
+          child: BlocBuilder<ThemeBloc, ThemeState>(
+            builder: (context, state) {
+              return MaterialApp.router(
+                debugShowCheckedModeBanner: false,
+                routerConfig: _appRouter.config(),
+                title: 'Social Network',
+                theme: AppTheme.light,
+                darkTheme: AppTheme.dark,
+                themeMode: state.themeMode,
+              );
+            },
+          ),
+        ),
       ),
     );
   }

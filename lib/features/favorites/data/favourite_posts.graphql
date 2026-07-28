@@ -1,0 +1,24 @@
+query FavouritePosts($input: FindFavouritePostsRequest!) {
+  favouritePosts(input: $input) {
+    data {
+      id
+      title
+      description
+      mediaUrl
+      likesCount
+      isLiked
+      createdAt
+      author {
+        id
+        firstName
+        lastName
+        avatarUrl
+      }
+    }
+    pageInfo {
+      afterCursor
+      count
+      perPage
+    }
+  }
+}
